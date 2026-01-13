@@ -1,0 +1,200 @@
+{
+  "portfolios": [
+    {
+      "id": "marriott-bonvoy",
+      "name": "Marriott Bonvoy",
+      "parentCompany": "Marriott International",
+      "website": "https://www.marriott.com",
+      "brands": [
+        {
+          "id": "ritz-carlton",
+          "name": "The Ritz-Carlton",
+          "tier": "luxury",
+          "logoAsset": "marriott-bonvoy_ritz-carlton_logo.svg",
+          "colorPalette": {
+            "primary": "#003B5C",
+            "secondary": "#C8A882",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": [
+            "ritz",
+            "ritz carlton",
+            "ritzcarlton",
+            "ritz-carlton"
+          ]
+        },
+        {
+          "id": "jw-marriott",
+          "name": "JW Marriott",
+          "tier": "luxury",
+          "logoAsset": "marriott-bonvoy_jw-marriott_logo.svg",
+          "colorPalette": {
+            "primary": "#8B4513",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": [
+            "jw",
+            "jw marriott",
+            "jwmarriott"
+          ]
+        },
+        {
+          "id": "st-regis",
+          "name": "St. Regis",
+          "tier": "luxury",
+          "logoAsset": "marriott-bonvoy_st-regis_logo.svg",
+          "colorPalette": {
+            "primary": "#1C1C1C",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": [
+            "st regis",
+            "st. regis",
+            "stregis",
+            "saint regis"
+          ]
+        },
+        {
+          "id": "w-hotels",
+          "name": "W Hotels",
+          "tier": "luxury",
+          "logoAsset": "marriott-bonvoy_w-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#000000",
+            "secondary": "#FFFFFF",
+            "accent": "#E6E6E6"
+          },
+          "searchAliases": [
+            "w",
+            "w hotel",
+            "w hotels"
+          ]
+        },
+        {
+          "id": "luxury-collection",
+          "name": "The Luxury Collection",
+          "tier": "luxury",
+          "logoAsset": "marriott-bonvoy_luxury-collection_logo.svg",
+          "colorPalette": {
+            "primary": "#1C3D5A",
+            "secondary": "#C8A882",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": [
+            "luxury collection",
+            "lxr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hilton-honors",
+      "name": "Hilton Honors",
+      "parentCompany": "Hilton Worldwide Holdings",
+      "website": "https://www.hilton.com",
+      "brands": [
+        {
+          "id": "waldorf-astoria",
+          "name": "Waldorf Astoria Hotels & Resorts",
+          "tier": "luxury",
+          "logoAsset": "hilton-honors_waldorf-astoria_logo.svg",
+          "colorPalette": {
+            "primary": "#1C1C1C",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": [
+            "waldorf",
+            "waldorf astoria",
+            "waldorfastoria"
+          ]
+        },
+        {
+          "id": "conrad",
+          "name": "Conrad Hotels & Resorts",
+          "tier": "luxury",
+          "logoAsset": "hilton-honors_conrad_logo.svg",
+          "colorPalette": {
+            "primary": "#8B4513",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": [
+            "conrad",
+            "conrad hotel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world-of-hyatt",
+      "name": "World of Hyatt",
+      "parentCompany": "Hyatt Hotels Corporation",
+      "website": "https://www.hyatt.com",
+      "brands": [
+        {
+          "id": "park-hyatt",
+          "name": "Park Hyatt",
+          "tier": "luxury",
+          "logoAsset": "world-of-hyatt_park-hyatt_logo.svg",
+          "colorPalette": {
+            "primary": "#1C1C1C",
+            "secondary": "#8B7355",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": [
+            "park hyatt",
+            "parkhyatt"
+          ]
+        },
+        {
+          "id": "grand-hyatt",
+          "name": "Grand Hyatt",
+          "tier": "upper-upscale",
+          "logoAsset": "world-of-hyatt_grand-hyatt_logo.svg",
+          "colorPalette": {
+            "primary": "#8B0000",
+            "secondary": "#1C1C1C",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": [
+            "grand hyatt",
+            "grandhyatt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent",
+      "name": "Independent",
+      "parentCompany": null,
+      "website": null,
+      "brands": [
+        {
+          "id": "independent-hotel",
+          "name": "Independent Hotel",
+          "tier": "unclassified",
+          "logoAsset": "independent_hotel_logo.svg",
+          "colorPalette": {
+            "primary": "#5A6C7D",
+            "secondary": "#8B9CAD",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": [
+            "independent",
+            "boutique"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "lastUpdated": "2025-12-30",
+    "totalPortfolios": 4,
+    "totalBrands": 10,
+    "description": "Initial MVP structure with sample brands from top portfolios"
+  }
+}
