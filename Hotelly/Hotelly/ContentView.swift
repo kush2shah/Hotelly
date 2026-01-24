@@ -10,11 +10,21 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @Query private var hotelStays: [HotelStay]
     @State private var showHotelSearch = false
+    @State private var showHotelsList = false
+    @State private var showCitiesList = false
+
+    private var totalHotels: Int {
+        hotelStays.count
+    }
+
+    private var uniqueCities: Int {
+        Set(hotelStays.map { $0.city }).count
+    }
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack(spacing: 20) {
                 // Header
                 VStack(spacing: 8) {
@@ -34,45 +44,39 @@ struct ContentView: View {
 
                 Spacer()
 
-                // Stats (placeholder)
+                // Stats - each tappable to its own view
                 VStack(spacing: 16) {
-                    StatRow(icon: "bed.double.fill", label: "Hotels Logged", value: "0")
-                    StatRow(icon: "globe", label: "Cities Visited", value: "0")
-                    StatRow(icon: "moon.fill", label: "Nights Stayed", value: "0")
+                    Button {
+                        showHotelsList = true
+                    } label: {
+                        StatRow(icon: "bed.double.fill", label: "Hotels Logged", value: "\(totalHotels)", showChevron: true)
+                    }
+                    .buttonStyle(.plain)
+
+                    Button {
+                        showCitiesList = true
+                    } label: {
+                        StatRow(icon: "globe", label: "Cities Visited", value: "\(uniqueCities)", showChevron: true)
+                    }
+                    .buttonStyle(.plain)
                 }
                 .padding(.horizontal)
 
                 Spacer()
 
-                // Action buttons
-                VStack(spacing: 12) {
-                    Button {
-                        showHotelSearch = true
-                    } label: {
-                        HStack {
-                            Image(systemName: "magnifyingglass")
-                            Text("Find & Add Hotel")
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.accentColor)
-                        .foregroundColor(.white)
-                        .cornerRadius(12)
+                // Action button
+                Button {
+                    showHotelSearch = true
+                } label: {
+                    HStack {
+                        Image(systemName: "magnifyingglass")
+                        Text("Find & Add Hotel")
                     }
-
-                    Button {
-                        // TODO: Show manual entry form
-                    } label: {
-                        HStack {
-                            Image(systemName: "plus.circle")
-                            Text("Add Manually")
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color(.systemGray5))
-                        .foregroundColor(.primary)
-                        .cornerRadius(12)
-                    }
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.accentColor)
+                    .foregroundColor(.white)
+                    .cornerRadius(12)
                 }
                 .padding(.horizontal)
                 .padding(.bottom, 40)
@@ -90,6 +94,12 @@ struct ContentView: View {
             .sheet(isPresented: $showHotelSearch) {
                 HotelSearchView()
             }
+            .navigationDestination(isPresented: $showHotelsList) {
+                HotelStaysListView()
+            }
+            .navigationDestination(isPresented: $showCitiesList) {
+                CitiesListView()
+            }
         }
     }
 }
@@ -100,6 +110,7 @@ struct StatRow: View {
     let icon: String
     let label: String
     let value: String
+    var showChevron: Bool = false
 
     var body: some View {
         HStack {
@@ -116,6 +127,12 @@ struct StatRow: View {
             Text(value)
                 .font(.title3)
                 .bold()
+
+            if showChevron {
+                Image(systemName: "chevron.right")
+                    .foregroundColor(.secondary)
+                    .font(.caption)
+            }
         }
         .padding()
         .background(Color(.systemGray6))
@@ -125,5 +142,5 @@ struct StatRow: View {
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+        .modelContainer(for: HotelStay.self, inMemory: true)
 }

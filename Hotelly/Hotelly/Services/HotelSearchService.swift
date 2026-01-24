@@ -78,35 +78,22 @@ class HotelSearchService: ObservableObject {
         }
     }
 
-    /// Format address from map item
-    @available(iOS, deprecated: 26.0, message: "Use MKMapItem.address and addressRepresentations")
+    /// Format address from map item using iOS 26+ API
     private func formatAddress(from mapItem: MKMapItem) -> String {
-        // Use placemark API - it still works even in iOS 26
-        // The deprecation warning is suppressed by the @available attribute
-        let placemark = mapItem.placemark
-        var components: [String] = []
-
-        if let street = placemark.thoroughfare {
-            if let number = placemark.subThoroughfare {
-                components.append("\(number) \(street)")
-            } else {
-                components.append(street)
+        // Use the new MKAddress API available in iOS 26+
+        // MKAddress provides fullAddress (non-optional) and shortAddress (optional) string properties
+        if let address = mapItem.address {
+            // Prefer fullAddress for complete address information
+            if !address.fullAddress.isEmpty {
+                return address.fullAddress
+            }
+            // Fall back to shortAddress if fullAddress is empty
+            if let shortAddress = address.shortAddress, !shortAddress.isEmpty {
+                return shortAddress
             }
         }
 
-        if let city = placemark.locality {
-            components.append(city)
-        }
-
-        if let state = placemark.administrativeArea {
-            components.append(state)
-        }
-
-        if let zip = placemark.postalCode {
-            components.append(zip)
-        }
-
-        return components.isEmpty ? (mapItem.name ?? "Unknown location") : components.joined(separator: ", ")
+        return mapItem.name ?? "Unknown location"
     }
 
     /// Clear search results

@@ -16,28 +16,19 @@
             "secondary": "#C8A882",
             "accent": "#FFFFFF"
           },
-          "searchAliases": [
-            "ritz",
-            "ritz carlton",
-            "ritzcarlton",
-            "ritz-carlton"
-          ]
+          "searchAliases": ["ritz", "ritz carlton", "ritzcarlton", "ritz-carlton"]
         },
         {
-          "id": "jw-marriott",
-          "name": "JW Marriott",
+          "id": "ritz-carlton-reserve",
+          "name": "The Ritz-Carlton Reserve",
           "tier": "luxury",
-          "logoAsset": "marriott-bonvoy_jw-marriott_logo.svg",
+          "logoAsset": "marriott-bonvoy_ritz-carlton-reserve_logo.svg",
           "colorPalette": {
-            "primary": "#8B4513",
-            "secondary": "#D4AF37",
+            "primary": "#003B5C",
+            "secondary": "#C8A882",
             "accent": "#FFFFFF"
           },
-          "searchAliases": [
-            "jw",
-            "jw marriott",
-            "jwmarriott"
-          ]
+          "searchAliases": ["ritz reserve", "ritz-carlton reserve"]
         },
         {
           "id": "st-regis",
@@ -49,12 +40,19 @@
             "secondary": "#D4AF37",
             "accent": "#FFFFFF"
           },
-          "searchAliases": [
-            "st regis",
-            "st. regis",
-            "stregis",
-            "saint regis"
-          ]
+          "searchAliases": ["st regis", "st. regis", "stregis", "saint regis"]
+        },
+        {
+          "id": "jw-marriott",
+          "name": "JW Marriott",
+          "tier": "luxury",
+          "logoAsset": "marriott-bonvoy_jw-marriott_logo.svg",
+          "colorPalette": {
+            "primary": "#8B4513",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["jw", "jw marriott", "jwmarriott"]
         },
         {
           "id": "w-hotels",
@@ -66,11 +64,7 @@
             "secondary": "#FFFFFF",
             "accent": "#E6E6E6"
           },
-          "searchAliases": [
-            "w",
-            "w hotel",
-            "w hotels"
-          ]
+          "searchAliases": ["w", "w hotel", "w hotels"]
         },
         {
           "id": "luxury-collection",
@@ -82,10 +76,283 @@
             "secondary": "#C8A882",
             "accent": "#FFFFFF"
           },
-          "searchAliases": [
-            "luxury collection",
-            "lxr"
-          ]
+          "searchAliases": ["luxury collection", "the luxury collection"]
+        },
+        {
+          "id": "edition",
+          "name": "EDITION",
+          "tier": "luxury",
+          "logoAsset": "marriott-bonvoy_edition_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#8B7355",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["edition", "edition hotel", "the edition"]
+        },
+        {
+          "id": "bulgari",
+          "name": "Bulgari Hotels",
+          "tier": "luxury",
+          "logoAsset": "marriott-bonvoy_bulgari_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["bulgari", "bulgari hotel", "bulgari hotels"]
+        },
+        {
+          "id": "marriott-hotels",
+          "name": "Marriott Hotels",
+          "tier": "upper-upscale",
+          "logoAsset": "marriott-bonvoy_marriott-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#8B0000",
+            "secondary": "#1C1C1C",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["marriott", "marriott hotel", "marriott hotels"]
+        },
+        {
+          "id": "sheraton",
+          "name": "Sheraton",
+          "tier": "upper-upscale",
+          "logoAsset": "marriott-bonvoy_sheraton_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#8B4513",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["sheraton", "sheraton hotel", "sheraton hotels"]
+        },
+        {
+          "id": "delta-hotels",
+          "name": "Delta Hotels",
+          "tier": "upper-upscale",
+          "logoAsset": "marriott-bonvoy_delta-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#4A90A4",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["delta", "delta hotels", "delta hotel"]
+        },
+        {
+          "id": "westin",
+          "name": "Westin Hotels",
+          "tier": "upper-upscale",
+          "logoAsset": "marriott-bonvoy_westin_logo.svg",
+          "colorPalette": {
+            "primary": "#1C3D5A",
+            "secondary": "#FFFFFF",
+            "accent": "#C0C0C0"
+          },
+          "searchAliases": ["westin", "westin hotel", "westin hotels"]
+        },
+        {
+          "id": "le-meridien",
+          "name": "Le Méridien",
+          "tier": "upper-upscale",
+          "logoAsset": "marriott-bonvoy_le-meridien_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#8B0000",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["le meridien", "lemeridien", "meridien"]
+        },
+        {
+          "id": "renaissance",
+          "name": "Renaissance Hotels",
+          "tier": "upper-upscale",
+          "logoAsset": "marriott-bonvoy_renaissance_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["renaissance", "renaissance hotel", "renaissance hotels"]
+        },
+        {
+          "id": "autograph-collection",
+          "name": "Autograph Collection",
+          "tier": "upper-upscale",
+          "logoAsset": "marriott-bonvoy_autograph-collection_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#8B7355",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["autograph", "autograph collection", "autograph hotel"]
+        },
+        {
+          "id": "tribute-portfolio",
+          "name": "Tribute Portfolio",
+          "tier": "upper-upscale",
+          "logoAsset": "marriott-bonvoy_tribute-portfolio_logo.svg",
+          "colorPalette": {
+            "primary": "#2F4F4F",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["tribute", "tribute portfolio"]
+        },
+        {
+          "id": "gaylord-hotels",
+          "name": "Gaylord Hotels",
+          "tier": "upper-upscale",
+          "logoAsset": "marriott-bonvoy_gaylord-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["gaylord", "gaylord hotels", "gaylord hotel"]
+        },
+        {
+          "id": "courtyard",
+          "name": "Courtyard by Marriott",
+          "tier": "upscale",
+          "logoAsset": "marriott-bonvoy_courtyard_logo.svg",
+          "colorPalette": {
+            "primary": "#006400",
+            "secondary": "#FFFFFF",
+            "accent": "#8B4513"
+          },
+          "searchAliases": ["courtyard", "courtyard marriott", "courtyard by marriott"]
+        },
+        {
+          "id": "four-points",
+          "name": "Four Points by Sheraton",
+          "tier": "upscale",
+          "logoAsset": "marriott-bonvoy_four-points_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#87CEEB",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["four points", "four points sheraton", "fourpoints"]
+        },
+        {
+          "id": "ac-hotels",
+          "name": "AC Hotels",
+          "tier": "upscale",
+          "logoAsset": "marriott-bonvoy_ac-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#8B0000",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["ac", "ac hotel", "ac hotels", "ac marriott"]
+        },
+        {
+          "id": "aloft",
+          "name": "Aloft Hotels",
+          "tier": "upscale",
+          "logoAsset": "marriott-bonvoy_aloft_logo.svg",
+          "colorPalette": {
+            "primary": "#9400D3",
+            "secondary": "#00FF00",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["aloft", "aloft hotel", "aloft hotels"]
+        },
+        {
+          "id": "moxy",
+          "name": "Moxy Hotels",
+          "tier": "upscale",
+          "logoAsset": "marriott-bonvoy_moxy_logo.svg",
+          "colorPalette": {
+            "primary": "#FF69B4",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["moxy", "moxy hotel", "moxy hotels"]
+        },
+        {
+          "id": "element",
+          "name": "Element Hotels",
+          "tier": "upscale",
+          "logoAsset": "marriott-bonvoy_element_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#87CEEB",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["element", "element hotel", "element hotels"]
+        },
+        {
+          "id": "residence-inn",
+          "name": "Residence Inn",
+          "tier": "upscale",
+          "logoAsset": "marriott-bonvoy_residence-inn_logo.svg",
+          "colorPalette": {
+            "primary": "#006400",
+            "secondary": "#8B4513",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["residence inn", "residence", "residenceinn"]
+        },
+        {
+          "id": "springhill-suites",
+          "name": "SpringHill Suites",
+          "tier": "upscale",
+          "logoAsset": "marriott-bonvoy_springhill-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["springhill", "springhill suites", "spring hill"]
+        },
+        {
+          "id": "fairfield",
+          "name": "Fairfield by Marriott",
+          "tier": "midscale",
+          "logoAsset": "marriott-bonvoy_fairfield_logo.svg",
+          "colorPalette": {
+            "primary": "#006400",
+            "secondary": "#FFFFFF",
+            "accent": "#8B4513"
+          },
+          "searchAliases": ["fairfield", "fairfield inn", "fairfield marriott"]
+        },
+        {
+          "id": "towneplace-suites",
+          "name": "TownePlace Suites",
+          "tier": "midscale",
+          "logoAsset": "marriott-bonvoy_towneplace-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#4169E1",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["towneplace", "towneplace suites", "towne place"]
+        },
+        {
+          "id": "protea-hotels",
+          "name": "Protea Hotels",
+          "tier": "upscale",
+          "logoAsset": "marriott-bonvoy_protea-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#8B4513",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["protea", "protea hotels", "protea hotel"]
+        },
+        {
+          "id": "city-express",
+          "name": "City Express by Marriott",
+          "tier": "midscale",
+          "logoAsset": "marriott-bonvoy_city-express_logo.svg",
+          "colorPalette": {
+            "primary": "#FF6B35",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["city express", "cityexpress"]
         }
       ]
     },
@@ -97,7 +364,7 @@
       "brands": [
         {
           "id": "waldorf-astoria",
-          "name": "Waldorf Astoria Hotels & Resorts",
+          "name": "Waldorf Astoria",
           "tier": "luxury",
           "logoAsset": "hilton-honors_waldorf-astoria_logo.svg",
           "colorPalette": {
@@ -105,26 +372,211 @@
             "secondary": "#D4AF37",
             "accent": "#FFFFFF"
           },
-          "searchAliases": [
-            "waldorf",
-            "waldorf astoria",
-            "waldorfastoria"
-          ]
+          "searchAliases": ["waldorf", "waldorf astoria", "waldorfastoria"]
+        },
+        {
+          "id": "lxr",
+          "name": "LXR Hotels & Resorts",
+          "tier": "luxury",
+          "logoAsset": "hilton-honors_lxr_logo.svg",
+          "colorPalette": {
+            "primary": "#2F2F2F",
+            "secondary": "#C8A882",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["lxr", "lxr hotels", "lxr resorts"]
         },
         {
           "id": "conrad",
-          "name": "Conrad Hotels & Resorts",
+          "name": "Conrad Hotels",
           "tier": "luxury",
           "logoAsset": "hilton-honors_conrad_logo.svg",
           "colorPalette": {
-            "primary": "#8B4513",
+            "primary": "#1A1A1A",
+            "secondary": "#8B7355",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["conrad", "conrad hotel", "conrad hotels"]
+        },
+        {
+          "id": "signia",
+          "name": "Signia by Hilton",
+          "tier": "luxury",
+          "logoAsset": "hilton-honors_signia_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
             "secondary": "#D4AF37",
             "accent": "#FFFFFF"
           },
-          "searchAliases": [
-            "conrad",
-            "conrad hotel"
-          ]
+          "searchAliases": ["signia", "signia hilton"]
+        },
+        {
+          "id": "canopy",
+          "name": "Canopy by Hilton",
+          "tier": "upper-upscale",
+          "logoAsset": "hilton-honors_canopy_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#8B4513",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["canopy", "canopy hilton", "canopy by hilton"]
+        },
+        {
+          "id": "hilton-hotels",
+          "name": "Hilton Hotels & Resorts",
+          "tier": "upper-upscale",
+          "logoAsset": "hilton-honors_hilton-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFFFFF",
+            "accent": "#C0C0C0"
+          },
+          "searchAliases": ["hilton", "hilton hotel", "hilton hotels"]
+        },
+        {
+          "id": "curio",
+          "name": "Curio Collection",
+          "tier": "upper-upscale",
+          "logoAsset": "hilton-honors_curio_logo.svg",
+          "colorPalette": {
+            "primary": "#2F4F4F",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["curio", "curio collection", "curio hilton"]
+        },
+        {
+          "id": "tapestry",
+          "name": "Tapestry Collection",
+          "tier": "upper-upscale",
+          "logoAsset": "hilton-honors_tapestry_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["tapestry", "tapestry collection", "tapestry hilton"]
+        },
+        {
+          "id": "doubletree",
+          "name": "DoubleTree by Hilton",
+          "tier": "upper-upscale",
+          "logoAsset": "hilton-honors_doubletree_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#8B4513",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["doubletree", "double tree", "doubletree hilton"]
+        },
+        {
+          "id": "embassy-suites",
+          "name": "Embassy Suites",
+          "tier": "upper-upscale",
+          "logoAsset": "hilton-honors_embassy-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["embassy", "embassy suites", "embassy hilton"]
+        },
+        {
+          "id": "hilton-garden-inn",
+          "name": "Hilton Garden Inn",
+          "tier": "upscale",
+          "logoAsset": "hilton-honors_hilton-garden-inn_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#003366",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["hilton garden inn", "garden inn", "hgi"]
+        },
+        {
+          "id": "tempo",
+          "name": "Tempo by Hilton",
+          "tier": "upscale",
+          "logoAsset": "hilton-honors_tempo_logo.svg",
+          "colorPalette": {
+            "primary": "#FF6B35",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["tempo", "tempo hilton"]
+        },
+        {
+          "id": "motto",
+          "name": "Motto by Hilton",
+          "tier": "upscale",
+          "logoAsset": "hilton-honors_motto_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["motto", "motto hilton"]
+        },
+        {
+          "id": "hampton",
+          "name": "Hampton by Hilton",
+          "tier": "upscale",
+          "logoAsset": "hilton-honors_hampton_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FF6B35",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["hampton", "hampton inn", "hampton hilton"]
+        },
+        {
+          "id": "tru",
+          "name": "Tru by Hilton",
+          "tier": "midscale",
+          "logoAsset": "hilton-honors_tru_logo.svg",
+          "colorPalette": {
+            "primary": "#00BFFF",
+            "secondary": "#FF69B4",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["tru", "tru hilton", "tru by hilton"]
+        },
+        {
+          "id": "homewood-suites",
+          "name": "Homewood Suites",
+          "tier": "upscale",
+          "logoAsset": "hilton-honors_homewood-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#8B4513",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["homewood", "homewood suites", "homewood hilton"]
+        },
+        {
+          "id": "home2-suites",
+          "name": "Home2 Suites",
+          "tier": "upscale",
+          "logoAsset": "hilton-honors_home2-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#00BFFF",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["home2", "home2 suites", "home 2"]
+        },
+        {
+          "id": "spark",
+          "name": "Spark by Hilton",
+          "tier": "economy",
+          "logoAsset": "hilton-honors_spark_logo.svg",
+          "colorPalette": {
+            "primary": "#FF6B35",
+            "secondary": "#003366",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["spark", "spark hilton"]
         }
       ]
     },
@@ -144,10 +596,55 @@
             "secondary": "#8B7355",
             "accent": "#FFFFFF"
           },
-          "searchAliases": [
-            "park hyatt",
-            "parkhyatt"
-          ]
+          "searchAliases": ["park hyatt", "parkhyatt"]
+        },
+        {
+          "id": "miraval",
+          "name": "Miraval",
+          "tier": "luxury",
+          "logoAsset": "world-of-hyatt_miraval_logo.svg",
+          "colorPalette": {
+            "primary": "#8B7355",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["miraval"]
+        },
+        {
+          "id": "alila",
+          "name": "Alila",
+          "tier": "luxury",
+          "logoAsset": "world-of-hyatt_alila_logo.svg",
+          "colorPalette": {
+            "primary": "#2F2F2F",
+            "secondary": "#C8A882",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["alila", "alila hotels"]
+        },
+        {
+          "id": "andaz",
+          "name": "Andaz",
+          "tier": "luxury",
+          "logoAsset": "world-of-hyatt_andaz_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#FF6B35",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["andaz"]
+        },
+        {
+          "id": "thompson-hotels",
+          "name": "Thompson Hotels",
+          "tier": "luxury",
+          "logoAsset": "world-of-hyatt_thompson-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#8B7355",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["thompson", "thompson hotels", "thompson hotel"]
         },
         {
           "id": "grand-hyatt",
@@ -159,10 +656,1283 @@
             "secondary": "#1C1C1C",
             "accent": "#FFFFFF"
           },
-          "searchAliases": [
-            "grand hyatt",
-            "grandhyatt"
-          ]
+          "searchAliases": ["grand hyatt", "grandhyatt"]
+        },
+        {
+          "id": "hyatt-regency",
+          "name": "Hyatt Regency",
+          "tier": "upper-upscale",
+          "logoAsset": "world-of-hyatt_hyatt-regency_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["hyatt regency", "regency"]
+        },
+        {
+          "id": "hyatt-centric",
+          "name": "Hyatt Centric",
+          "tier": "upper-upscale",
+          "logoAsset": "world-of-hyatt_hyatt-centric_logo.svg",
+          "colorPalette": {
+            "primary": "#4169E1",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["hyatt centric", "centric"]
+        },
+        {
+          "id": "destination-hotels",
+          "name": "Destination Hotels",
+          "tier": "upper-upscale",
+          "logoAsset": "world-of-hyatt_destination-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#2F4F4F",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["destination", "destination hotels", "destination by hyatt"]
+        },
+        {
+          "id": "joie-de-vivre",
+          "name": "JdV by Hyatt",
+          "tier": "upper-upscale",
+          "logoAsset": "world-of-hyatt_joie-de-vivre_logo.svg",
+          "colorPalette": {
+            "primary": "#FF69B4",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["jdv", "joie de vivre", "jdv hyatt"]
+        },
+        {
+          "id": "unbound-collection",
+          "name": "The Unbound Collection",
+          "tier": "upper-upscale",
+          "logoAsset": "world-of-hyatt_unbound-collection_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["unbound", "unbound collection"]
+        },
+        {
+          "id": "hyatt-place",
+          "name": "Hyatt Place",
+          "tier": "upscale",
+          "logoAsset": "world-of-hyatt_hyatt-place_logo.svg",
+          "colorPalette": {
+            "primary": "#4169E1",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["hyatt place"]
+        },
+        {
+          "id": "hyatt-house",
+          "name": "Hyatt House",
+          "tier": "upscale",
+          "logoAsset": "world-of-hyatt_hyatt-house_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#4169E1",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["hyatt house"]
+        },
+        {
+          "id": "caption",
+          "name": "Caption by Hyatt",
+          "tier": "upscale",
+          "logoAsset": "world-of-hyatt_caption_logo.svg",
+          "colorPalette": {
+            "primary": "#FF6B35",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["caption", "caption hyatt"]
+        },
+        {
+          "id": "hyatt-studios",
+          "name": "Hyatt Studios",
+          "tier": "midscale",
+          "logoAsset": "world-of-hyatt_hyatt-studios_logo.svg",
+          "colorPalette": {
+            "primary": "#00BFFF",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["hyatt studios"]
+        }
+      ]
+    },
+    {
+      "id": "ihg-one-rewards",
+      "name": "IHG One Rewards",
+      "parentCompany": "InterContinental Hotels Group",
+      "website": "https://www.ihg.com",
+      "brands": [
+        {
+          "id": "intercontinental",
+          "name": "InterContinental",
+          "tier": "luxury",
+          "logoAsset": "ihg-one-rewards_intercontinental_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["intercontinental", "inter continental", "ic"]
+        },
+        {
+          "id": "regent",
+          "name": "Regent Hotels",
+          "tier": "luxury",
+          "logoAsset": "ihg-one-rewards_regent_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["regent", "regent hotels", "regent hotel"]
+        },
+        {
+          "id": "six-senses",
+          "name": "Six Senses",
+          "tier": "luxury",
+          "logoAsset": "ihg-one-rewards_six-senses_logo.svg",
+          "colorPalette": {
+            "primary": "#8B7355",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["six senses", "sixsenses"]
+        },
+        {
+          "id": "kimpton",
+          "name": "Kimpton Hotels",
+          "tier": "luxury",
+          "logoAsset": "ihg-one-rewards_kimpton_logo.svg",
+          "colorPalette": {
+            "primary": "#8B0000",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["kimpton", "kimpton hotels", "kimpton hotel"]
+        },
+        {
+          "id": "vignette-collection",
+          "name": "Vignette Collection",
+          "tier": "upper-upscale",
+          "logoAsset": "ihg-one-rewards_vignette-collection_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["vignette", "vignette collection"]
+        },
+        {
+          "id": "hotel-indigo",
+          "name": "Hotel Indigo",
+          "tier": "upper-upscale",
+          "logoAsset": "ihg-one-rewards_hotel-indigo_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#FFFFFF",
+            "accent": "#FFD700"
+          },
+          "searchAliases": ["indigo", "hotel indigo"]
+        },
+        {
+          "id": "voco",
+          "name": "voco Hotels",
+          "tier": "upper-upscale",
+          "logoAsset": "ihg-one-rewards_voco_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["voco", "voco hotels", "voco hotel"]
+        },
+        {
+          "id": "crowne-plaza",
+          "name": "Crowne Plaza",
+          "tier": "upper-upscale",
+          "logoAsset": "ihg-one-rewards_crowne-plaza_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["crowne plaza", "crowneplaza", "crowne"]
+        },
+        {
+          "id": "even-hotels",
+          "name": "EVEN Hotels",
+          "tier": "upscale",
+          "logoAsset": "ihg-one-rewards_even-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#00BFFF",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["even", "even hotels", "even hotel"]
+        },
+        {
+          "id": "holiday-inn",
+          "name": "Holiday Inn",
+          "tier": "upscale",
+          "logoAsset": "ihg-one-rewards_holiday-inn_logo.svg",
+          "colorPalette": {
+            "primary": "#006400",
+            "secondary": "#FFFFFF",
+            "accent": "#FFD700"
+          },
+          "searchAliases": ["holiday inn", "holidayinn", "holiday"]
+        },
+        {
+          "id": "holiday-inn-express",
+          "name": "Holiday Inn Express",
+          "tier": "midscale",
+          "logoAsset": "ihg-one-rewards_holiday-inn-express_logo.svg",
+          "colorPalette": {
+            "primary": "#006400",
+            "secondary": "#FFFFFF",
+            "accent": "#FFD700"
+          },
+          "searchAliases": ["holiday inn express", "hie", "hi express"]
+        },
+        {
+          "id": "garner",
+          "name": "Garner",
+          "tier": "midscale",
+          "logoAsset": "ihg-one-rewards_garner_logo.svg",
+          "colorPalette": {
+            "primary": "#8B4513",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["garner", "garner hotel"]
+        },
+        {
+          "id": "avid-hotels",
+          "name": "avid hotels",
+          "tier": "midscale",
+          "logoAsset": "ihg-one-rewards_avid-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#FF6B35",
+            "secondary": "#003366",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["avid", "avid hotels", "avid hotel"]
+        },
+        {
+          "id": "staybridge-suites",
+          "name": "Staybridge Suites",
+          "tier": "upscale",
+          "logoAsset": "ihg-one-rewards_staybridge-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#4169E1",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["staybridge", "staybridge suites"]
+        },
+        {
+          "id": "atwell-suites",
+          "name": "Atwell Suites",
+          "tier": "upscale",
+          "logoAsset": "ihg-one-rewards_atwell-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#2F4F4F",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["atwell", "atwell suites"]
+        },
+        {
+          "id": "candlewood-suites",
+          "name": "Candlewood Suites",
+          "tier": "midscale",
+          "logoAsset": "ihg-one-rewards_candlewood-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#8B4513",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["candlewood", "candlewood suites"]
+        }
+      ]
+    },
+    {
+      "id": "wyndham-rewards",
+      "name": "Wyndham Rewards",
+      "parentCompany": "Wyndham Hotels & Resorts",
+      "website": "https://www.wyndhamhotels.com",
+      "brands": [
+        {
+          "id": "wyndham-grand",
+          "name": "Wyndham Grand",
+          "tier": "upper-upscale",
+          "logoAsset": "wyndham-rewards_wyndham-grand_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["wyndham grand"]
+        },
+        {
+          "id": "registry-collection",
+          "name": "Registry Collection",
+          "tier": "luxury",
+          "logoAsset": "wyndham-rewards_registry-collection_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["registry", "registry collection"]
+        },
+        {
+          "id": "dolce-hotels",
+          "name": "Dolce Hotels",
+          "tier": "upper-upscale",
+          "logoAsset": "wyndham-rewards_dolce-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["dolce", "dolce hotels", "dolce hotel"]
+        },
+        {
+          "id": "wyndham-hotels",
+          "name": "Wyndham Hotels",
+          "tier": "upper-upscale",
+          "logoAsset": "wyndham-rewards_wyndham-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["wyndham", "wyndham hotel", "wyndham hotels"]
+        },
+        {
+          "id": "trademark-collection",
+          "name": "Trademark Collection",
+          "tier": "upscale",
+          "logoAsset": "wyndham-rewards_trademark-collection_logo.svg",
+          "colorPalette": {
+            "primary": "#2F4F4F",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["trademark", "trademark collection"]
+        },
+        {
+          "id": "la-quinta",
+          "name": "La Quinta",
+          "tier": "midscale",
+          "logoAsset": "wyndham-rewards_la-quinta_logo.svg",
+          "colorPalette": {
+            "primary": "#FFD700",
+            "secondary": "#8B4513",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["la quinta", "laquinta", "lq"]
+        },
+        {
+          "id": "wingate",
+          "name": "Wingate by Wyndham",
+          "tier": "upscale",
+          "logoAsset": "wyndham-rewards_wingate_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["wingate", "wingate wyndham"]
+        },
+        {
+          "id": "hawthorn-suites",
+          "name": "Hawthorn Suites",
+          "tier": "upscale",
+          "logoAsset": "wyndham-rewards_hawthorn-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#8B4513",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["hawthorn", "hawthorn suites"]
+        },
+        {
+          "id": "tryp",
+          "name": "TRYP by Wyndham",
+          "tier": "upscale",
+          "logoAsset": "wyndham-rewards_tryp_logo.svg",
+          "colorPalette": {
+            "primary": "#FF6B35",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["tryp", "tryp wyndham"]
+        },
+        {
+          "id": "ramada",
+          "name": "Ramada",
+          "tier": "midscale",
+          "logoAsset": "wyndham-rewards_ramada_logo.svg",
+          "colorPalette": {
+            "primary": "#8B0000",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["ramada"]
+        },
+        {
+          "id": "days-inn",
+          "name": "Days Inn",
+          "tier": "economy",
+          "logoAsset": "wyndham-rewards_days-inn_logo.svg",
+          "colorPalette": {
+            "primary": "#FFD700",
+            "secondary": "#003366",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["days inn", "daysinn", "days"]
+        },
+        {
+          "id": "super-8",
+          "name": "Super 8",
+          "tier": "economy",
+          "logoAsset": "wyndham-rewards_super-8_logo.svg",
+          "colorPalette": {
+            "primary": "#FF0000",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["super 8", "super8"]
+        },
+        {
+          "id": "howard-johnson",
+          "name": "Howard Johnson",
+          "tier": "economy",
+          "logoAsset": "wyndham-rewards_howard-johnson_logo.svg",
+          "colorPalette": {
+            "primary": "#FF6B35",
+            "secondary": "#00BFFF",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["howard johnson", "hojo", "howardjohnson"]
+        },
+        {
+          "id": "travelodge",
+          "name": "Travelodge",
+          "tier": "economy",
+          "logoAsset": "wyndham-rewards_travelodge_logo.svg",
+          "colorPalette": {
+            "primary": "#00BFFF",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["travelodge", "travel lodge"]
+        },
+        {
+          "id": "microtel",
+          "name": "Microtel Inn & Suites",
+          "tier": "economy",
+          "logoAsset": "wyndham-rewards_microtel_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#00BFFF",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["microtel"]
+        },
+        {
+          "id": "baymont",
+          "name": "Baymont",
+          "tier": "economy",
+          "logoAsset": "wyndham-rewards_baymont_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["baymont"]
+        },
+        {
+          "id": "americinn",
+          "name": "AmericInn",
+          "tier": "midscale",
+          "logoAsset": "wyndham-rewards_americinn_logo.svg",
+          "colorPalette": {
+            "primary": "#8B0000",
+            "secondary": "#FFFFFF",
+            "accent": "#003366"
+          },
+          "searchAliases": ["americinn", "americ inn"]
+        }
+      ]
+    },
+    {
+      "id": "accor-live-limitless",
+      "name": "Accor Live Limitless",
+      "parentCompany": "Accor",
+      "website": "https://www.accor.com",
+      "brands": [
+        {
+          "id": "raffles",
+          "name": "Raffles",
+          "tier": "luxury",
+          "logoAsset": "accor-live-limitless_raffles_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["raffles", "raffles hotel"]
+        },
+        {
+          "id": "fairmont",
+          "name": "Fairmont",
+          "tier": "luxury",
+          "logoAsset": "accor-live-limitless_fairmont_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["fairmont", "fairmont hotel", "fairmont hotels"]
+        },
+        {
+          "id": "sofitel",
+          "name": "Sofitel",
+          "tier": "luxury",
+          "logoAsset": "accor-live-limitless_sofitel_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#8B7355",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["sofitel", "sofitel hotel"]
+        },
+        {
+          "id": "sofitel-legend",
+          "name": "Sofitel Legend",
+          "tier": "luxury",
+          "logoAsset": "accor-live-limitless_sofitel-legend_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["sofitel legend"]
+        },
+        {
+          "id": "rixos",
+          "name": "Rixos",
+          "tier": "luxury",
+          "logoAsset": "accor-live-limitless_rixos_logo.svg",
+          "colorPalette": {
+            "primary": "#8B0000",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["rixos", "rixos hotel"]
+        },
+        {
+          "id": "banyan-tree",
+          "name": "Banyan Tree",
+          "tier": "luxury",
+          "logoAsset": "accor-live-limitless_banyan-tree_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#8B7355",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["banyan tree", "banyantree"]
+        },
+        {
+          "id": "orient-express",
+          "name": "Orient Express",
+          "tier": "luxury",
+          "logoAsset": "accor-live-limitless_orient-express_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["orient express"]
+        },
+        {
+          "id": "mgallery",
+          "name": "MGallery",
+          "tier": "upper-upscale",
+          "logoAsset": "accor-live-limitless_mgallery_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["mgallery", "m gallery"]
+        },
+        {
+          "id": "pullman",
+          "name": "Pullman",
+          "tier": "upper-upscale",
+          "logoAsset": "accor-live-limitless_pullman_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#FFFFFF",
+            "accent": "#FFD700"
+          },
+          "searchAliases": ["pullman", "pullman hotel"]
+        },
+        {
+          "id": "swissotel",
+          "name": "Swissôtel",
+          "tier": "upper-upscale",
+          "logoAsset": "accor-live-limitless_swissotel_logo.svg",
+          "colorPalette": {
+            "primary": "#FF0000",
+            "secondary": "#FFFFFF",
+            "accent": "#1A1A1A"
+          },
+          "searchAliases": ["swissotel", "swiss hotel", "swissôtel"]
+        },
+        {
+          "id": "movenpick",
+          "name": "Mövenpick",
+          "tier": "upper-upscale",
+          "logoAsset": "accor-live-limitless_movenpick_logo.svg",
+          "colorPalette": {
+            "primary": "#8B4513",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["movenpick", "mövenpick", "moevenpick"]
+        },
+        {
+          "id": "grand-mercure",
+          "name": "Grand Mercure",
+          "tier": "upper-upscale",
+          "logoAsset": "accor-live-limitless_grand-mercure_logo.svg",
+          "colorPalette": {
+            "primary": "#8B0000",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["grand mercure"]
+        },
+        {
+          "id": "novotel",
+          "name": "Novotel",
+          "tier": "upscale",
+          "logoAsset": "accor-live-limitless_novotel_logo.svg",
+          "colorPalette": {
+            "primary": "#4169E1",
+            "secondary": "#FFFFFF",
+            "accent": "#FFD700"
+          },
+          "searchAliases": ["novotel", "novotel hotel"]
+        },
+        {
+          "id": "mercure",
+          "name": "Mercure",
+          "tier": "upscale",
+          "logoAsset": "accor-live-limitless_mercure_logo.svg",
+          "colorPalette": {
+            "primary": "#8B0000",
+            "secondary": "#FFFFFF",
+            "accent": "#FFD700"
+          },
+          "searchAliases": ["mercure", "mercure hotel"]
+        },
+        {
+          "id": "tribe",
+          "name": "Tribe",
+          "tier": "upscale",
+          "logoAsset": "accor-live-limitless_tribe_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#00BFFF",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["tribe", "tribe hotel"]
+        },
+        {
+          "id": "ibis",
+          "name": "ibis",
+          "tier": "midscale",
+          "logoAsset": "accor-live-limitless_ibis_logo.svg",
+          "colorPalette": {
+            "primary": "#8B0000",
+            "secondary": "#FFFFFF",
+            "accent": "#E6E6E6"
+          },
+          "searchAliases": ["ibis", "ibis hotel"]
+        },
+        {
+          "id": "ibis-styles",
+          "name": "ibis Styles",
+          "tier": "midscale",
+          "logoAsset": "accor-live-limitless_ibis-styles_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#FF69B4",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["ibis styles"]
+        },
+        {
+          "id": "ibis-budget",
+          "name": "ibis budget",
+          "tier": "economy",
+          "logoAsset": "accor-live-limitless_ibis-budget_logo.svg",
+          "colorPalette": {
+            "primary": "#4169E1",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["ibis budget"]
+        },
+        {
+          "id": "greet",
+          "name": "greet",
+          "tier": "midscale",
+          "logoAsset": "accor-live-limitless_greet_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#8B4513",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["greet", "greet hotel"]
+        },
+        {
+          "id": "adagio",
+          "name": "Adagio",
+          "tier": "upscale",
+          "logoAsset": "accor-live-limitless_adagio_logo.svg",
+          "colorPalette": {
+            "primary": "#4169E1",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["adagio", "adagio aparthotel"]
+        }
+      ]
+    },
+    {
+      "id": "best-western-rewards",
+      "name": "Best Western Rewards",
+      "parentCompany": "Best Western Hotels & Resorts",
+      "website": "https://www.bestwestern.com",
+      "brands": [
+        {
+          "id": "bw-premier-collection",
+          "name": "BW Premier Collection",
+          "tier": "upper-upscale",
+          "logoAsset": "best-western-rewards_bw-premier-collection_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["bw premier", "best western premier collection"]
+        },
+        {
+          "id": "bw-signature-collection",
+          "name": "BW Signature Collection",
+          "tier": "upper-upscale",
+          "logoAsset": "best-western-rewards_bw-signature-collection_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["bw signature", "best western signature"]
+        },
+        {
+          "id": "best-western-premier",
+          "name": "Best Western Premier",
+          "tier": "upscale",
+          "logoAsset": "best-western-rewards_best-western-premier_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["best western premier", "bw premier"]
+        },
+        {
+          "id": "vib",
+          "name": "Vīb",
+          "tier": "upscale",
+          "logoAsset": "best-western-rewards_vib_logo.svg",
+          "colorPalette": {
+            "primary": "#FF69B4",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["vib", "vīb"]
+        },
+        {
+          "id": "glo",
+          "name": "GLō",
+          "tier": "upscale",
+          "logoAsset": "best-western-rewards_glo_logo.svg",
+          "colorPalette": {
+            "primary": "#00BFFF",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["glo", "glō"]
+        },
+        {
+          "id": "aiden",
+          "name": "Aiden",
+          "tier": "upscale",
+          "logoAsset": "best-western-rewards_aiden_logo.svg",
+          "colorPalette": {
+            "primary": "#2F4F4F",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["aiden", "aiden hotel"]
+        },
+        {
+          "id": "sadie",
+          "name": "Sadie",
+          "tier": "upscale",
+          "logoAsset": "best-western-rewards_sadie_logo.svg",
+          "colorPalette": {
+            "primary": "#FF69B4",
+            "secondary": "#8B7355",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["sadie", "sadie hotel"]
+        },
+        {
+          "id": "best-western-plus",
+          "name": "Best Western Plus",
+          "tier": "midscale",
+          "logoAsset": "best-western-rewards_best-western-plus_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["best western plus", "bw plus"]
+        },
+        {
+          "id": "best-western",
+          "name": "Best Western",
+          "tier": "midscale",
+          "logoAsset": "best-western-rewards_best-western_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["best western", "bw"]
+        },
+        {
+          "id": "surestay-plus",
+          "name": "SureStay Plus",
+          "tier": "economy",
+          "logoAsset": "best-western-rewards_surestay-plus_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#003366",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["surestay plus", "sure stay plus"]
+        },
+        {
+          "id": "surestay",
+          "name": "SureStay Hotel",
+          "tier": "economy",
+          "logoAsset": "best-western-rewards_surestay_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#FFFFFF",
+            "accent": "#003366"
+          },
+          "searchAliases": ["surestay", "sure stay"]
+        }
+      ]
+    },
+    {
+      "id": "choice-privileges",
+      "name": "Choice Privileges",
+      "parentCompany": "Choice Hotels International",
+      "website": "https://www.choicehotels.com",
+      "brands": [
+        {
+          "id": "cambria",
+          "name": "Cambria Hotels",
+          "tier": "upscale",
+          "logoAsset": "choice-privileges_cambria_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#8B7355",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["cambria", "cambria hotels", "cambria hotel"]
+        },
+        {
+          "id": "ascend-collection",
+          "name": "Ascend Hotel Collection",
+          "tier": "upscale",
+          "logoAsset": "choice-privileges_ascend-collection_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["ascend", "ascend collection", "ascend hotel"]
+        },
+        {
+          "id": "clarion-pointe",
+          "name": "Clarion Pointe",
+          "tier": "upscale",
+          "logoAsset": "choice-privileges_clarion-pointe_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["clarion pointe"]
+        },
+        {
+          "id": "clarion",
+          "name": "Clarion",
+          "tier": "midscale",
+          "logoAsset": "choice-privileges_clarion_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["clarion", "clarion hotel"]
+        },
+        {
+          "id": "quality-inn",
+          "name": "Quality Inn",
+          "tier": "midscale",
+          "logoAsset": "choice-privileges_quality-inn_logo.svg",
+          "colorPalette": {
+            "primary": "#006400",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["quality inn", "quality", "qualityinn"]
+        },
+        {
+          "id": "comfort-inn",
+          "name": "Comfort Inn",
+          "tier": "midscale",
+          "logoAsset": "choice-privileges_comfort-inn_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["comfort inn", "comfort", "comfortinn"]
+        },
+        {
+          "id": "comfort-suites",
+          "name": "Comfort Suites",
+          "tier": "midscale",
+          "logoAsset": "choice-privileges_comfort-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["comfort suites"]
+        },
+        {
+          "id": "sleep-inn",
+          "name": "Sleep Inn",
+          "tier": "midscale",
+          "logoAsset": "choice-privileges_sleep-inn_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#FFFFFF",
+            "accent": "#FFD700"
+          },
+          "searchAliases": ["sleep inn", "sleepinn"]
+        },
+        {
+          "id": "mainstay-suites",
+          "name": "MainStay Suites",
+          "tier": "midscale",
+          "logoAsset": "choice-privileges_mainstay-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#8B4513",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["mainstay", "mainstay suites"]
+        },
+        {
+          "id": "woodspring-suites",
+          "name": "WoodSpring Suites",
+          "tier": "economy",
+          "logoAsset": "choice-privileges_woodspring-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#8B4513",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["woodspring", "woodspring suites", "wood spring"]
+        },
+        {
+          "id": "econo-lodge",
+          "name": "Econo Lodge",
+          "tier": "economy",
+          "logoAsset": "choice-privileges_econo-lodge_logo.svg",
+          "colorPalette": {
+            "primary": "#FF0000",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["econo lodge", "econolodge", "econo"]
+        },
+        {
+          "id": "rodeway-inn",
+          "name": "Rodeway Inn",
+          "tier": "economy",
+          "logoAsset": "choice-privileges_rodeway-inn_logo.svg",
+          "colorPalette": {
+            "primary": "#FF6B35",
+            "secondary": "#003366",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["rodeway", "rodeway inn"]
+        },
+        {
+          "id": "suburban-studios",
+          "name": "Suburban Studios",
+          "tier": "economy",
+          "logoAsset": "choice-privileges_suburban-studios_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["suburban", "suburban studios"]
+        }
+      ]
+    },
+    {
+      "id": "radisson-rewards",
+      "name": "Radisson Rewards",
+      "parentCompany": "Radisson Hotel Group",
+      "website": "https://www.radissonhotels.com",
+      "brands": [
+        {
+          "id": "radisson-collection",
+          "name": "Radisson Collection",
+          "tier": "luxury",
+          "logoAsset": "radisson-rewards_radisson-collection_logo.svg",
+          "colorPalette": {
+            "primary": "#1A1A1A",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["radisson collection"]
+        },
+        {
+          "id": "radisson-blu",
+          "name": "Radisson Blu",
+          "tier": "upper-upscale",
+          "logoAsset": "radisson-rewards_radisson-blu_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFFFFF",
+            "accent": "#D4AF37"
+          },
+          "searchAliases": ["radisson blu", "radissonblu"]
+        },
+        {
+          "id": "radisson-red",
+          "name": "Radisson RED",
+          "tier": "upscale",
+          "logoAsset": "radisson-rewards_radisson-red_logo.svg",
+          "colorPalette": {
+            "primary": "#FF0000",
+            "secondary": "#1A1A1A",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["radisson red"]
+        },
+        {
+          "id": "radisson",
+          "name": "Radisson",
+          "tier": "upscale",
+          "logoAsset": "radisson-rewards_radisson_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["radisson", "radisson hotel"]
+        },
+        {
+          "id": "radisson-individuals",
+          "name": "Radisson Individuals",
+          "tier": "upscale",
+          "logoAsset": "radisson-rewards_radisson-individuals_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["radisson individuals"]
+        },
+        {
+          "id": "park-plaza",
+          "name": "Park Plaza",
+          "tier": "upper-upscale",
+          "logoAsset": "radisson-rewards_park-plaza_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["park plaza", "parkplaza"]
+        },
+        {
+          "id": "park-inn",
+          "name": "Park Inn by Radisson",
+          "tier": "midscale",
+          "logoAsset": "radisson-rewards_park-inn_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["park inn", "parkinn"]
+        },
+        {
+          "id": "country-inn",
+          "name": "Country Inn & Suites",
+          "tier": "midscale",
+          "logoAsset": "radisson-rewards_country-inn_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#8B4513",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["country inn", "country inn suites"]
+        }
+      ]
+    },
+    {
+      "id": "sonesta",
+      "name": "Sonesta",
+      "parentCompany": "Sonesta International Hotels",
+      "website": "https://www.sonesta.com",
+      "brands": [
+        {
+          "id": "royal-sonesta",
+          "name": "Royal Sonesta",
+          "tier": "luxury",
+          "logoAsset": "sonesta_royal-sonesta_logo.svg",
+          "colorPalette": {
+            "primary": "#4B0082",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["royal sonesta"]
+        },
+        {
+          "id": "sonesta-hotels",
+          "name": "Sonesta Hotels",
+          "tier": "upper-upscale",
+          "logoAsset": "sonesta_sonesta-hotels_logo.svg",
+          "colorPalette": {
+            "primary": "#8B0000",
+            "secondary": "#D4AF37",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["sonesta", "sonesta hotel", "sonesta hotels"]
+        },
+        {
+          "id": "sonesta-select",
+          "name": "Sonesta Select",
+          "tier": "upscale",
+          "logoAsset": "sonesta_sonesta-select_logo.svg",
+          "colorPalette": {
+            "primary": "#003366",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["sonesta select"]
+        },
+        {
+          "id": "sonesta-simply-suites",
+          "name": "Sonesta Simply Suites",
+          "tier": "midscale",
+          "logoAsset": "sonesta_sonesta-simply-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#228B22",
+            "secondary": "#003366",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["sonesta simply suites", "simply suites"]
+        },
+        {
+          "id": "sonesta-es-suites",
+          "name": "Sonesta ES Suites",
+          "tier": "upscale",
+          "logoAsset": "sonesta_sonesta-es-suites_logo.svg",
+          "colorPalette": {
+            "primary": "#4169E1",
+            "secondary": "#228B22",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["sonesta es suites", "es suites"]
+        }
+      ]
+    },
+    {
+      "id": "g6-hospitality",
+      "name": "G6 Hospitality",
+      "parentCompany": "G6 Hospitality",
+      "website": "https://www.g6hospitality.com",
+      "brands": [
+        {
+          "id": "motel-6",
+          "name": "Motel 6",
+          "tier": "economy",
+          "logoAsset": "g6-hospitality_motel-6_logo.svg",
+          "colorPalette": {
+            "primary": "#FF0000",
+            "secondary": "#FFD700",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["motel 6", "motel6"]
+        },
+        {
+          "id": "studio-6",
+          "name": "Studio 6",
+          "tier": "economy",
+          "logoAsset": "g6-hospitality_studio-6_logo.svg",
+          "colorPalette": {
+            "primary": "#4169E1",
+            "secondary": "#FF0000",
+            "accent": "#FFFFFF"
+          },
+          "searchAliases": ["studio 6", "studio6"]
         }
       ]
     },
@@ -182,19 +1952,16 @@
             "secondary": "#8B9CAD",
             "accent": "#FFFFFF"
           },
-          "searchAliases": [
-            "independent",
-            "boutique"
-          ]
+          "searchAliases": ["independent", "boutique", "boutique hotel"]
         }
       ]
     }
   ],
   "metadata": {
-    "version": "0.1.0",
-    "lastUpdated": "2025-12-30",
-    "totalPortfolios": 4,
-    "totalBrands": 10,
-    "description": "Initial MVP structure with sample brands from top portfolios"
+    "version": "1.0.0",
+    "lastUpdated": "2025-01-13",
+    "totalPortfolios": 12,
+    "totalBrands": 148,
+    "description": "Comprehensive hotel brand database covering major loyalty programs worldwide"
   }
 }

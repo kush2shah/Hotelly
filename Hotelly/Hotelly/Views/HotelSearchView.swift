@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 import MapKit
 
 /// View for searching and selecting hotels
@@ -13,6 +14,7 @@ struct HotelSearchView: View {
     @StateObject private var searchService = HotelSearchService()
     @State private var searchQuery = ""
     @State private var selectedResult: HotelSearchResult?
+    @State private var searchTask: Task<Void, Never>?
 
     var body: some View {
         NavigationView {
@@ -46,9 +48,17 @@ struct HotelSearchView: View {
                 .textFieldStyle(.plain)
                 .autocorrectionDisabled()
                 .onChange(of: searchQuery) { _, newValue in
-                    Task {
-                        // Debounce search
-                        try? await Task.sleep(nanoseconds: 500_000_000) // 0.5s
+                    // Cancel any pending search
+                    searchTask?.cancel()
+                    
+                    // Start a new debounced search
+                    searchTask = Task {
+                        // Debounce: wait 0.5 seconds
+                        try? await Task.sleep(nanoseconds: 500_000_000)
+                        
+                        // Check if task was cancelled during sleep
+                        guard !Task.isCancelled else { return }
+                        
                         await searchService.searchHotels(query: newValue)
                     }
                 }
@@ -56,6 +66,7 @@ struct HotelSearchView: View {
             if !searchQuery.isEmpty {
                 Button {
                     searchQuery = ""
+                    searchTask?.cancel()
                     searchService.clearResults()
                 } label: {
                     Image(systemName: "xmark.circle.fill")
@@ -185,6 +196,7 @@ struct HotelSearchResultRow: View {
 struct HotelDetailSheet: View {
     let result: HotelSearchResult
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
 
     var body: some View {
         NavigationView {
@@ -281,7 +293,7 @@ struct HotelDetailSheet: View {
     private var actionButtons: some View {
         VStack(spacing: 12) {
             Button {
-                // TODO: Add hotel to user's log
+                addHotelToLog()
                 dismiss()
             } label: {
                 Text("Add to My Hotels")
@@ -304,6 +316,26 @@ struct HotelDetailSheet: View {
                     .cornerRadius(10)
             }
         }
+    }
+
+    private func addHotelToLog() {
+        // Extract city from address (typically second component)
+        let addressComponents = result.address.components(separatedBy: ", ")
+        let city = addressComponents.count >= 2 ? addressComponents[1] : addressComponents.first ?? "Unknown"
+
+        let hotelStay = HotelStay(
+            name: result.name,
+            address: result.address,
+            city: city,
+            latitude: result.coordinate.latitude,
+            longitude: result.coordinate.longitude,
+            brandId: result.brandMatch?.brand.id,
+            portfolioId: result.brandMatch?.portfolio.id,
+            phoneNumber: result.phoneNumber,
+            websiteURL: result.url?.absoluteString
+        )
+
+        modelContext.insert(hotelStay)
     }
 }
 
