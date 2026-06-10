@@ -227,7 +227,7 @@ struct HotelDetailSheet: View {
         }
     }
 
-    private func brandSection(_ brandMatch: (portfolio: BrandPortfolio, brand: HotelBrand, confidence: Double)) -> some View {
+    private func brandSection(_ brandMatch: BrandMatch) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Brand")
                 .font(.caption)

@@ -25,7 +25,10 @@ class BrandManager: ObservableObject {
     func loadBrandDatabase() {
         isLoading = true
 
-        guard let url = Bundle.main.url(forResource: "brands", withExtension: "json", subdirectory: "Resources/BrandData") else {
+        // Synchronized file groups flatten resources into the bundle root;
+        // check the nested path too in case the layout becomes a folder reference.
+        guard let url = Bundle.main.url(forResource: "brands", withExtension: "json")
+                ?? Bundle.main.url(forResource: "brands", withExtension: "json", subdirectory: "Resources/BrandData") else {
             error = BrandError.fileNotFound
             isLoading = false
             return
@@ -48,20 +51,25 @@ class BrandManager: ObservableObject {
     }
 
     /// Find a brand by exact ID match
-    func findBrand(byId id: String) -> (portfolio: BrandPortfolio, brand: HotelBrand)? {
+    func findBrand(byId id: String) -> BrandMatch? {
         guard let database = database else { return nil }
 
         for portfolio in database.portfolios {
             if let brand = portfolio.brands.first(where: { $0.id == id }) {
-                return (portfolio, brand)
+                return BrandMatch(portfolio: portfolio, brand: brand, confidence: 1.0)
             }
         }
         return nil
     }
 
+    /// Find a portfolio (loyalty program) by exact ID match
+    func findPortfolio(byId id: String) -> BrandPortfolio? {
+        database?.portfolios.first(where: { $0.id == id })
+    }
+
     /// Fuzzy match a hotel name to a brand
     /// Returns best match with confidence score (0.0 to 1.0)
-    func matchBrand(hotelName: String) -> (portfolio: BrandPortfolio, brand: HotelBrand, confidence: Double)? {
+    func matchBrand(hotelName: String) -> BrandMatch? {
         guard let database = database else { return nil }
 
         let normalizedName = hotelName.lowercased()
@@ -91,7 +99,7 @@ class BrandManager: ObservableObject {
 
         // Only return matches with >50% confidence
         if let match = bestMatch, match.2 > 0.5 {
-            return match
+            return BrandMatch(portfolio: match.0, brand: match.1, confidence: match.2)
         }
 
         return nil
@@ -117,35 +125,6 @@ class BrandManager: ObservableObject {
         return min(1.0, baseConfidence + exactMatchBonus)
     }
 
-    /// Get portfolio statistics
-    func getPortfolioStats(portfolio: BrandPortfolio, userStays: [Hotel]) -> PortfolioStats {
-        let portfolioBrandIds = Set(portfolio.brands.map { $0.id })
-        let staysInPortfolio = userStays.filter { hotel in
-            guard let brandId = hotel.brandId else { return false }
-            return portfolioBrandIds.contains(brandId)
-        }
-
-        return PortfolioStats(
-            portfolioName: portfolio.name,
-            totalBrands: portfolio.brands.count,
-            brandsStayed: Set(staysInPortfolio.compactMap { $0.brandId }).count,
-            totalNights: staysInPortfolio.reduce(0) { $0 + ($1.numberOfNights ?? 1) }
-        )
-    }
-}
-
-// MARK: - Supporting Types
-
-struct PortfolioStats {
-    let portfolioName: String
-    let totalBrands: Int
-    let brandsStayed: Int
-    let totalNights: Int
-
-    var completionPercentage: Double {
-        guard totalBrands > 0 else { return 0.0 }
-        return Double(brandsStayed) / Double(totalBrands) * 100.0
-    }
 }
 
 enum BrandError: LocalizedError {
@@ -165,13 +144,3 @@ enum BrandError: LocalizedError {
     }
 }
 
-// MARK: - Mock Hotel Type for Example
-// Note: This should match your actual Hotel model
-struct Hotel {
-    let id: String
-    let name: String
-    let location: String
-    let brandId: String?
-    let portfolioId: String?
-    let numberOfNights: Int?
-}
