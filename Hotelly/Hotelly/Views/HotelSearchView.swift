@@ -319,20 +319,22 @@ struct HotelDetailSheet: View {
     }
 
     private func addHotelToLog() {
-        // Extract city from address (typically second component)
-        let addressComponents = result.address.components(separatedBy: ", ")
-        let city = addressComponents.count >= 2 ? addressComponents[1] : addressComponents.first ?? "Unknown"
+        let checkIn = Calendar.current.startOfDay(for: Date())
+        let checkOut = Calendar.current.date(byAdding: .day, value: 1, to: checkIn)!
 
         let hotelStay = HotelStay(
             name: result.name,
             address: result.address,
-            city: city,
+            city: "",     // structured city/country capture lands in Task 5
+            country: "",
             latitude: result.coordinate.latitude,
             longitude: result.coordinate.longitude,
             brandId: result.brandMatch?.brand.id,
             portfolioId: result.brandMatch?.portfolio.id,
             phoneNumber: result.phoneNumber,
-            websiteURL: result.url?.absoluteString
+            websiteURL: result.url?.absoluteString,
+            checkInDate: checkIn,
+            checkOutDate: checkOut
         )
 
         modelContext.insert(hotelStay)
