@@ -124,10 +124,7 @@ struct HotelSearchResultRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             // Brand logo or placeholder
-            brandLogo
-                .frame(width: 50, height: 50)
-                .background(Color(.systemGray5))
-                .cornerRadius(8)
+            BrandAvatar(brand: result.brandMatch?.brand, size: 50)
 
             // Hotel info
             VStack(alignment: .leading, spacing: 4) {
@@ -160,34 +157,6 @@ struct HotelSearchResultRow: View {
             Spacer()
         }
         .padding(.vertical, 8)
-    }
-
-    private var brandLogo: some View {
-        Group {
-            if let brandMatch = result.brandMatch {
-                // TODO: Load actual logo from assets
-                // For now, show colored rectangle with brand initials
-                ZStack {
-                    brandMatch.brand.colorPalette.primaryColor()
-
-                    Text(brandInitials(brandMatch.brand.name))
-                        .font(.headline)
-                        .foregroundColor(.white)
-                }
-            } else {
-                Image(systemName: "building.2")
-                    .foregroundColor(.secondary)
-            }
-        }
-    }
-
-    private func brandInitials(_ name: String) -> String {
-        let words = name.split(separator: " ")
-        if words.count >= 2 {
-            return String(words[0].prefix(1) + words[1].prefix(1)).uppercased()
-        } else {
-            return String(name.prefix(2)).uppercased()
-        }
     }
 }
 
@@ -234,10 +203,7 @@ struct HotelDetailSheet: View {
                 .foregroundColor(.secondary)
 
             HStack {
-                // TODO: Load actual logo
-                Circle()
-                    .fill(brandMatch.brand.colorPalette.primaryColor())
-                    .frame(width: 60, height: 60)
+                BrandAvatar(brand: brandMatch.brand, size: 60)
 
                 VStack(alignment: .leading) {
                     Text(brandMatch.brand.name)
