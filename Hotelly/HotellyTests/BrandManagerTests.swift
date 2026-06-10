@@ -9,6 +9,13 @@ import Testing
 @MainActor
 struct BrandManagerTests {
 
+    /// Names the failure directly if brands.json ever stops loading from the
+    /// bundle, instead of letting every match test fail mysteriously.
+    @Test func brandDatabaseLoads() {
+        #expect(BrandManager.shared.error == nil)
+        #expect(BrandManager.shared.database != nil)
+    }
+
     @Test func matchesParkHyattByName() {
         let match = BrandManager.shared.matchBrand(hotelName: "Park Hyatt Tokyo")
         #expect(match?.brand.id == "park-hyatt")
