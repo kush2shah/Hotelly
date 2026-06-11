@@ -22,6 +22,8 @@ class HotelSearchService: ObservableObject {
     func searchHotels(query: String, region: MKCoordinateRegion? = nil) async {
         guard !query.isEmpty else {
             searchResults = []
+            error = nil
+            isSearching = false
             return
         }
 
@@ -41,6 +43,9 @@ class HotelSearchService: ObservableObject {
 
         do {
             let response = try await search.start()
+
+            // Superseded by a newer search; let that one publish state.
+            guard !Task.isCancelled else { return }
 
             // Filter for hotels and create search results with brand matching
             let results = response.mapItems
@@ -75,6 +80,9 @@ class HotelSearchService: ObservableObject {
             isSearching = false
 
         } catch {
+            // Cancellation means a newer search took over — don't flash its
+            // failure at the user.
+            guard !Task.isCancelled, !(error is CancellationError) else { return }
             self.error = error
             searchResults = []
             isSearching = false

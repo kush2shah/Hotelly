@@ -135,7 +135,8 @@ struct HotelSearchView: View {
                 .multilineTextAlignment(.center)
 
             Button("Try Again") {
-                Task {
+                searchTask?.cancel()
+                searchTask = Task {
                     await searchService.searchHotels(query: searchQuery)
                 }
             }
@@ -232,9 +233,12 @@ struct HotelDetailSheet: View {
                     Button("Cancel") {
                         dismiss()
                     }
+                    .disabled(isSaving)
                 }
             }
         }
+        // Once the save started, leaving the sheet must not race it.
+        .interactiveDismissDisabled(isSaving)
     }
 
     private func brandSection(_ brandMatch: BrandMatch) -> some View {
@@ -364,7 +368,7 @@ struct HotelDetailSheet: View {
             let location = CLLocation(
                 latitude: result.coordinate.latitude,
                 longitude: result.coordinate.longitude)
-            if let placemark = try? await CLGeocoder().reverseGeocodeLocation(location).first {
+            if let placemark = await Self.reverseGeocode(location, timeout: .seconds(5)) {
                 if city.isEmpty {
                     city = [placemark.locality, placemark.administrativeArea]
                         .compactMap { $0 }
@@ -392,6 +396,23 @@ struct HotelDetailSheet: View {
         )
 
         modelContext.insert(hotelStay)
+    }
+
+    /// Reverse geocoding can hang for tens of seconds on a bad connection;
+    /// the save must not. The stay keeps empty city/country on timeout.
+    private static func reverseGeocode(_ location: CLLocation, timeout: Duration) async -> CLPlacemark? {
+        await withTaskGroup(of: CLPlacemark?.self) { group in
+            group.addTask {
+                try? await CLGeocoder().reverseGeocodeLocation(location).first
+            }
+            group.addTask {
+                try? await Task.sleep(for: timeout)
+                return nil
+            }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            return first
+        }
     }
 }
 
