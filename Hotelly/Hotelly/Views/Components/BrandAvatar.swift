@@ -12,7 +12,7 @@ struct BrandAvatar: View {
                 brand.colorPalette.primaryColor()
                 Text(Self.initials(for: brand.name))
                     .font(.system(size: size * 0.34, weight: .bold))
-                    .foregroundColor(.white)
+                    .foregroundColor(brand.colorPalette.primaryPrefersDarkText ? .black : .white)
             } else {
                 Color(.systemGray5)
                 Image(systemName: "building.2")
@@ -22,6 +22,8 @@ struct BrandAvatar: View {
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.16))
+        // Decorative: every call site shows the brand name as adjacent text.
+        .accessibilityHidden(true)
     }
 
     static func initials(for name: String) -> String {
