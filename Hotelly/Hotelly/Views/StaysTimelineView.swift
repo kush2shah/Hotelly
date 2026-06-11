@@ -48,8 +48,7 @@ struct StaysTimelineView: View {
             HotelSearchView()
         }
         .sheet(isPresented: $showPassport) {
-            // Replaced with PassportView in Task 9.
-            Text("Passport")
+            PassportView()
         }
         .sheet(isPresented: $showSettings) {
             // Replaced with SettingsView in Task 10.
