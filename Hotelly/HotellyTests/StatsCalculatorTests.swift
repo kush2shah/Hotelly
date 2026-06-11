@@ -122,4 +122,42 @@ struct StatsCalculatorTests {
         #expect(stats.topCities.isEmpty)
         #expect(stats.totalStays == 1)
     }
+
+    @Test func passportTopLimitTruncatesAndTiesBreakByKeyAscending() {
+        let b = makeStay(brandId: "b-brand", checkIn: date(2026, 1, 1), checkOut: date(2026, 1, 3))  // 2 nights
+        let a = makeStay(brandId: "a-brand", checkIn: date(2026, 2, 1), checkOut: date(2026, 2, 3))  // 2 nights (tie)
+        let c = makeStay(brandId: "c-brand", checkIn: date(2026, 3, 1), checkOut: date(2026, 3, 4))  // 3 nights
+        let d = makeStay(brandId: "d-brand", checkIn: date(2026, 4, 1), checkOut: date(2026, 4, 2))  // 1 night
+        let stats = StatsCalculator.passport(for: [b, a, c, d], asOf: now, topLimit: 3)
+
+        #expect(stats.topBrands == [
+            CountedKey(key: "c-brand", nights: 3),
+            CountedKey(key: "a-brand", nights: 2),   // nights tie broken by key ascending
+            CountedKey(key: "b-brand", nights: 2),
+        ])                                            // d-brand truncated by topLimit
+    }
+
+    @Test func passportTopPortfoliosAggregateNightsAcrossStays() {
+        let m1 = makeStay(portfolioId: "marriott-bonvoy", checkIn: date(2026, 1, 1), checkOut: date(2026, 1, 3))  // 2 nights
+        let m2 = makeStay(portfolioId: "marriott-bonvoy", checkIn: date(2026, 2, 1), checkOut: date(2026, 2, 2))  // 1 night
+        let h = makeStay(portfolioId: "hilton-honors", checkIn: date(2026, 3, 1), checkOut: date(2026, 3, 3))     // 2 nights
+        let stats = StatsCalculator.passport(for: [m1, m2, h], asOf: now)
+
+        #expect(stats.topPortfolios == [
+            CountedKey(key: "marriott-bonvoy", nights: 3),
+            CountedKey(key: "hilton-honors", nights: 2),
+        ])
+    }
+
+    @Test func uniqueHotelsDistinguishesSameNameAcrossCities() {
+        let austinA = makeStay(name: "Moxy", city: "Austin, TX",
+                               checkIn: date(2026, 1, 1), checkOut: date(2026, 1, 2))
+        let denver = makeStay(name: "Moxy", city: "Denver, CO",
+                              checkIn: date(2026, 2, 1), checkOut: date(2026, 2, 2))
+        let austinB = makeStay(name: "Moxy", city: "Austin, TX",
+                               checkIn: date(2026, 3, 1), checkOut: date(2026, 3, 2))
+        let stats = StatsCalculator.passport(for: [austinA, denver, austinB], asOf: now)
+
+        #expect(stats.uniqueHotels == 2)
+    }
 }

@@ -65,7 +65,9 @@ enum StatsCalculator {
         return PassportStats(
             totalNights: completed.reduce(0) { $0 + $1.nights },
             totalStays: completed.count,
-            uniqueHotels: Set(completed.map(\.name)).count,
+            // Name+city pair: chain properties share terse POI names ("Moxy")
+            // across cities and must not collapse into one hotel.
+            uniqueHotels: Set(completed.map { "\($0.name)|\($0.city)" }).count,
             uniqueCities: Set(completed.map(\.city).filter { !$0.isEmpty }).count,
             uniqueCountries: Set(completed.map(\.country).filter { !$0.isEmpty }).count,
             uniqueBrands: Set(completed.compactMap(\.brandId)).count,
