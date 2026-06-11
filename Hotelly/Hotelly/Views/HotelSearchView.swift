@@ -13,6 +13,7 @@ import CoreLocation
 /// View for searching and selecting hotels
 struct HotelSearchView: View {
     @StateObject private var searchService = HotelSearchService()
+    @Environment(\.dismiss) private var dismiss
     @State private var searchQuery = ""
     @State private var selectedResult: HotelSearchResult?
     @State private var searchTask: Task<Void, Never>?
@@ -37,6 +38,13 @@ struct HotelSearchView: View {
             }
             .navigationTitle("Find Hotel")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") {
+                        dismiss()
+                    }
+                }
+            }
         }
     }
 
@@ -94,7 +102,9 @@ struct HotelSearchView: View {
         }
         .listStyle(.plain)
         .sheet(item: $selectedResult) { result in
-            HotelDetailSheet(result: result)
+            // Saving should land the user back on the map, not the results
+            // list — dismissing this view tears down both sheets.
+            HotelDetailSheet(result: result, onSaved: { dismiss() })
         }
     }
 
@@ -195,6 +205,9 @@ struct HotelSearchResultRow: View {
 
 struct HotelDetailSheet: View {
     let result: HotelSearchResult
+    /// Called after a successful save; the presenter uses it to close the
+    /// whole add flow rather than just this confirm sheet.
+    var onSaved: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
 
@@ -327,7 +340,11 @@ struct HotelDetailSheet: View {
                 isSaving = true
                 Task {
                     await addHotelToLog()
-                    dismiss()
+                    if let onSaved {
+                        onSaved()
+                    } else {
+                        dismiss()
+                    }
                 }
             } label: {
                 Group {

@@ -41,6 +41,17 @@ struct StayDetailView: View {
     }
 
     var body: some View {
+        // Deletion-safe rendering: after deleteStay() the view can still be
+        // re-evaluated during the pop animation; touching attributes of a
+        // deleted @Model crashes, so render nothing instead.
+        if stay.isDeleted {
+            Color.clear
+        } else {
+            content
+        }
+    }
+
+    private var content: some View {
         List {
             Section {
                 HStack(spacing: 12) {
@@ -187,14 +198,11 @@ struct StayDetailView: View {
     }
 
     private func deleteStay() {
-        // Pop first, and let the pop animation finish before deleting:
-        // this view stays in the hierarchy during the animation, and a
-        // re-render against a deleted @Model backing store crashes.
+        // Delete immediately so list rows and map pins see isDeleted at
+        // once (no re-tap race); the body's isDeleted guard keeps this
+        // view safe while the pop animation finishes.
         dismiss()
-        Task {
-            try? await Task.sleep(for: .seconds(0.5))
-            modelContext.delete(stay)
-        }
+        modelContext.delete(stay)
     }
 
     private func openInMaps() {
