@@ -51,8 +51,7 @@ struct StaysTimelineView: View {
             PassportView()
         }
         .sheet(isPresented: $showSettings) {
-            // Replaced with SettingsView in Task 10.
-            Text("Settings")
+            SettingsView()
         }
     }
 
