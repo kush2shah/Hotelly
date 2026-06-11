@@ -42,4 +42,12 @@ struct HotelStayTests {
         #expect(stay.isUpcoming(asOf: date(2026, 6, 20)))   // mid-stay still shows as upcoming
         #expect(!stay.isUpcoming(asOf: date(2026, 6, 23)))
     }
+
+    @Test func noonNormalizationPinsCalendarDay() {
+        let calendar = Calendar.current
+        let picked = calendar.date(from: DateComponents(year: 2026, month: 6, day: 18, hour: 0, minute: 0))!
+        let normalized = HotelStay.noon(of: picked)
+        #expect(calendar.component(.hour, from: normalized) == 12)
+        #expect(calendar.component(.day, from: normalized) == 18)
+    }
 }

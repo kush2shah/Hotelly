@@ -73,4 +73,10 @@ final class HotelStay {
     var coordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }
+
+    /// Stay dates are persisted at 12:00 local so the calendar day they
+    /// represent survives timezone changes (±12h of slack on either side).
+    static func noon(of date: Date) -> Date {
+        Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: date) ?? date
+    }
 }

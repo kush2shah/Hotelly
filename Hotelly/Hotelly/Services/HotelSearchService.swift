@@ -57,10 +57,13 @@ class HotelSearchService: ObservableObject {
                     // Attempt brand matching
                     let brandMatch = brandManager.matchBrand(hotelName: name)
 
+                    let representations = mapItem.addressRepresentations
                     return HotelSearchResult(
                         mapItem: mapItem,
                         name: name,
                         address: formatAddress(from: mapItem),
+                        city: representations?.cityWithContext(.short) ?? "",
+                        country: representations?.regionName ?? "",
                         coordinate: mapItem.location.coordinate,
                         phoneNumber: mapItem.phoneNumber,
                         url: mapItem.url,
@@ -110,6 +113,8 @@ struct HotelSearchResult: Identifiable {
     let mapItem: MKMapItem
     let name: String
     let address: String
+    let city: String
+    let country: String
     let coordinate: CLLocationCoordinate2D
     let phoneNumber: String?
     let url: URL?
