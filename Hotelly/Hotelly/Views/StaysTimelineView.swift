@@ -83,7 +83,11 @@ struct StaysTimelineView: View {
     }
 
     private var timelineList: some View {
-        List {
+        // Compute once per render: repeated access would re-run the grouping
+        // with a fresh Date() each time, risking inconsistent sections.
+        let sections = self.sections
+
+        return List {
             if !sections.upcoming.isEmpty {
                 Section("Upcoming") {
                     staysSection(sections.upcoming)
@@ -102,6 +106,9 @@ struct StaysTimelineView: View {
     private func staysSection(_ stays: [HotelStay]) -> some View {
         ForEach(stays) { stay in
             Button {
+                // A detail-screen delete removes the model 0.5s after the
+                // pop; the row is still visible in that window.
+                guard !stay.isDeleted else { return }
                 selectedStay = stay
             } label: {
                 StayRow(stay: stay)
@@ -122,8 +129,10 @@ struct StayRow: View {
     let stay: HotelStay
 
     private var dateRangeText: String {
-        let style = Date.FormatStyle.dateTime.month(.abbreviated).day()
-        return "\(stay.checkInDate.formatted(style)) – \(stay.checkOutDate.formatted(style))"
+        // Interval style adds the year automatically when it isn't the
+        // current one ("Dec 30, 2026 – Jan 2, 2027" vs "Mar 9 – Mar 12").
+        (stay.checkInDate..<stay.checkOutDate)
+            .formatted(.interval.month(.abbreviated).day())
     }
 
     var body: some View {
