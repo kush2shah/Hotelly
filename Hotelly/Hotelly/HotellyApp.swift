@@ -15,15 +15,7 @@ struct HotellyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            // Temporary root — replaced by HomeMapView in Task 8.
-            VStack(spacing: 12) {
-                Image(systemName: "building.2.fill")
-                    .font(.system(size: 60))
-                    .foregroundColor(.accentColor)
-                Text("Hotelly")
-                    .font(.largeTitle)
-                    .bold()
-            }
+            HomeMapView()
         }
         .modelContainer(sharedModelContainer)
     }
