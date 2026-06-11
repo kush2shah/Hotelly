@@ -11,12 +11,18 @@ struct HomeMapView: View {
     @State private var showSettings = false
     @State private var cameraPosition: MapCameraPosition = .automatic
     @State private var sheetDetent: PresentationDetent = .medium
+    // Always true in practice; a real binding lets onDismiss re-present the
+    // sheet if UIKit ever dismisses it (nested-sheet churn, scene changes).
+    @State private var showTimeline = true
 
     var body: some View {
         Map(position: $cameraPosition) {
             ForEach(stays) { stay in
                 Annotation(stay.name, coordinate: stay.coordinate) {
                     Button {
+                        // A detail-screen delete removes the model shortly
+                        // after the pop; the pin can outlive it by a render.
+                        guard !stay.isDeleted else { return }
                         selectedStay = stay
                     } label: {
                         StayPin(stay: stay)
@@ -37,7 +43,7 @@ struct HomeMapView: View {
             }
             .padding(.trailing)
         }
-        .sheet(isPresented: .constant(true)) {
+        .sheet(isPresented: $showTimeline, onDismiss: { showTimeline = true }) {
             StaysTimelineView(
                 selectedStay: $selectedStay,
                 showPassport: $showPassport,
@@ -49,6 +55,11 @@ struct HomeMapView: View {
         }
         .onChange(of: selectedStay) { _, stay in
             guard let stay else { return }
+            // At the collapsed detent the pushed detail would be invisible;
+            // raise to medium (but never pull a large sheet down).
+            if sheetDetent == .height(96) {
+                sheetDetent = .medium
+            }
             flyTo(stay.coordinate)
         }
         .onChange(of: stays.count) { oldCount, newCount in
