@@ -123,6 +123,19 @@ struct StatsCalculatorTests {
         #expect(stats.totalStays == 1)
     }
 
+    @Test func passportNightsByYearFillsGapYearsWithZero() {
+        let s2023 = makeStay(checkIn: date(2023, 5, 1), checkOut: date(2023, 5, 3))   // 2 nights
+        let s2026 = makeStay(checkIn: date(2026, 2, 1), checkOut: date(2026, 2, 2))   // 1 night
+        let stats = StatsCalculator.passport(for: [s2023, s2026], asOf: now)
+
+        #expect(stats.nightsByYear == [
+            YearNights(year: 2023, nights: 2),
+            YearNights(year: 2024, nights: 0),
+            YearNights(year: 2025, nights: 0),
+            YearNights(year: 2026, nights: 1),
+        ])
+    }
+
     @Test func passportTopLimitTruncatesAndTiesBreakByKeyAscending() {
         let b = makeStay(brandId: "b-brand", checkIn: date(2026, 1, 1), checkOut: date(2026, 1, 3))  // 2 nights
         let a = makeStay(brandId: "a-brand", checkIn: date(2026, 2, 1), checkOut: date(2026, 2, 3))  // 2 nights (tie)

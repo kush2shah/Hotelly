@@ -58,9 +58,16 @@ enum StatsCalculator {
         let completed = stays.filter { !$0.isUpcoming(asOf: now) }
         let calendar = Calendar.current
 
-        let nightsByYear = Dictionary(grouping: completed) { calendar.component(.year, from: $0.checkInDate) }
-            .map { YearNights(year: $0.key, nights: $0.value.reduce(0) { $0 + $1.nights }) }
-            .sorted { $0.year < $1.year }
+        // Zero-fill years with no stays: a categorical chart axis would
+        // otherwise place 2020 next to 2026 and misrepresent travel cadence.
+        let nightsTotals = Dictionary(grouping: completed) { calendar.component(.year, from: $0.checkInDate) }
+            .mapValues { $0.reduce(0) { $0 + $1.nights } }
+        let nightsByYear: [YearNights]
+        if let minYear = nightsTotals.keys.min(), let maxYear = nightsTotals.keys.max() {
+            nightsByYear = (minYear...maxYear).map { YearNights(year: $0, nights: nightsTotals[$0] ?? 0) }
+        } else {
+            nightsByYear = []
+        }
 
         return PassportStats(
             totalNights: completed.reduce(0) { $0 + $1.nights },

@@ -20,6 +20,14 @@ struct PassportView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     countersGrid(stats)
 
+                    if stats.totalStays == 0 {
+                        Text("Your passport fills in after your first completed stay — upcoming trips count once you've checked out.")
+                            .font(.subheadline)
+                            .foregroundColor(.secondary)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
+                    }
+
                     if !stats.nightsByYear.isEmpty {
                         nightsChart(stats)
                     }
@@ -113,6 +121,8 @@ struct PassportView: View {
                 }
                 .font(.subheadline)
                 .padding(.vertical, 4)
+                // One element per row: "Park Hyatt, 12 nights".
+                .accessibilityElement(children: .combine)
             }
         }
         .padding()
