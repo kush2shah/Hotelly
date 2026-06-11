@@ -16,11 +16,20 @@ struct StayDetailView: View {
     }
 
     /// DatePicker bindings that persist noon-normalized dates, keeping the
-    /// store consistent with the add flow (see HotelStay.noon).
+    /// store consistent with the add flow (see HotelStay.noon). The check-in
+    /// setter also clamps check-out atomically, so the check-out picker never
+    /// renders an out-of-range selection between updates.
     private var checkInBinding: Binding<Date> {
         Binding(
             get: { stay.checkInDate },
-            set: { stay.checkInDate = HotelStay.noon(of: $0) }
+            set: {
+                let newCheckIn = HotelStay.noon(of: $0)
+                stay.checkInDate = newCheckIn
+                if stay.checkOutDate <= newCheckIn {
+                    stay.checkOutDate = HotelStay.noon(
+                        of: Calendar.current.date(byAdding: .day, value: 1, to: newCheckIn) ?? newCheckIn)
+                }
+            }
         )
     }
 
@@ -60,7 +69,7 @@ struct StayDetailView: View {
                     DatePicker(
                         "Check-out",
                         selection: checkOutBinding,
-                        in: Calendar.current.date(byAdding: .day, value: 1, to: stay.checkInDate)!...,
+                        in: (Calendar.current.date(byAdding: .day, value: 1, to: stay.checkInDate) ?? stay.checkInDate)...,
                         displayedComponents: .date
                     )
                 } else {
@@ -129,12 +138,6 @@ struct StayDetailView: View {
                 }
             }
         }
-        .onChange(of: stay.checkInDate) { _, newValue in
-            if stay.checkOutDate <= newValue {
-                stay.checkOutDate = HotelStay.noon(
-                    of: Calendar.current.date(byAdding: .day, value: 1, to: newValue) ?? newValue)
-            }
-        }
     }
 
     private var notesBinding: Binding<String> {
@@ -145,10 +148,12 @@ struct StayDetailView: View {
     }
 
     private var ratingStars: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 0) {
             ForEach(1...5, id: \.self) { star in
                 Image(systemName: star <= (stay.rating ?? 0) ? "star.fill" : "star")
                     .foregroundColor(star <= (stay.rating ?? 0) ? .yellow : .secondary)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
                     .onTapGesture {
                         guard isEditing else { return }
                         // Tapping the current rating clears it.
@@ -163,12 +168,33 @@ struct StayDetailView: View {
                     .foregroundColor(.secondary)
             }
         }
+        // One adjustable element instead of five unlabeled images.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Rating")
+        .accessibilityValue(stay.rating.map { "\($0) of 5 stars" } ?? "Not rated")
+        .accessibilityAdjustableAction { direction in
+            guard isEditing else { return }
+            let current = stay.rating ?? 0
+            switch direction {
+            case .increment:
+                stay.rating = min(5, current + 1)
+            case .decrement:
+                stay.rating = current <= 1 ? nil : current - 1
+            @unknown default:
+                break
+            }
+        }
     }
 
     private func deleteStay() {
-        // Pop before deleting so the view never renders a deleted model.
+        // Pop first, and let the pop animation finish before deleting:
+        // this view stays in the hierarchy during the animation, and a
+        // re-render against a deleted @Model backing store crashes.
         dismiss()
-        modelContext.delete(stay)
+        Task {
+            try? await Task.sleep(for: .seconds(0.5))
+            modelContext.delete(stay)
+        }
     }
 
     private func openInMaps() {
@@ -181,8 +207,7 @@ struct StayDetailView: View {
 
     private func callHotel(_ phone: String) {
         let cleaned = phone.replacingOccurrences(of: "[^0-9+]", with: "", options: .regularExpression)
-        if let url = URL(string: "tel://\(cleaned)") {
-            UIApplication.shared.open(url)
-        }
+        guard !cleaned.isEmpty, let url = URL(string: "tel:\(cleaned)") else { return }
+        UIApplication.shared.open(url)
     }
 }
