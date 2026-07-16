@@ -63,6 +63,30 @@ struct ColorPalette: Codable, Hashable {
     func accentColor() -> Color {
         Color(hex: accent) ?? .white
     }
+
+    /// Whether the primary color is light enough that overlaid text must be
+    /// dark to stay readable (e.g. gold brands like La Quinta, Days Inn).
+    var primaryPrefersDarkText: Bool {
+        guard let rgb = Self.rgbComponents(hex: primary) else { return false }
+        let luminance = 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b
+        return luminance > 0.6
+    }
+
+    private static func rgbComponents(hex: String) -> (r: Double, g: Double, b: Double)? {
+        let cleaned = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
+        var int: UInt64 = 0
+        guard Scanner(string: cleaned).scanHexInt64(&int) else { return nil }
+        switch cleaned.count {
+        case 3:
+            return (Double((int >> 8) * 17) / 255, Double((int >> 4 & 0xF) * 17) / 255, Double((int & 0xF) * 17) / 255)
+        case 6:
+            return (Double(int >> 16) / 255, Double(int >> 8 & 0xFF) / 255, Double(int & 0xFF) / 255)
+        case 8:
+            return (Double(int >> 16 & 0xFF) / 255, Double(int >> 8 & 0xFF) / 255, Double(int & 0xFF) / 255)
+        default:
+            return nil
+        }
+    }
 }
 
 // MARK: - Color Extension for Hex Support

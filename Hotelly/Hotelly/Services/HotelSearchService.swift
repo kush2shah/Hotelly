@@ -22,6 +22,8 @@ class HotelSearchService: ObservableObject {
     func searchHotels(query: String, region: MKCoordinateRegion? = nil) async {
         guard !query.isEmpty else {
             searchResults = []
+            error = nil
+            isSearching = false
             return
         }
 
@@ -42,6 +44,9 @@ class HotelSearchService: ObservableObject {
         do {
             let response = try await search.start()
 
+            // Superseded by a newer search; let that one publish state.
+            guard !Task.isCancelled else { return }
+
             // Filter for hotels and create search results with brand matching
             let results = response.mapItems
                 .filter { item in
@@ -57,10 +62,13 @@ class HotelSearchService: ObservableObject {
                     // Attempt brand matching
                     let brandMatch = brandManager.matchBrand(hotelName: name)
 
+                    let representations = mapItem.addressRepresentations
                     return HotelSearchResult(
                         mapItem: mapItem,
                         name: name,
                         address: formatAddress(from: mapItem),
+                        city: representations?.cityWithContext(.short) ?? "",
+                        country: representations?.regionName ?? "",
                         coordinate: mapItem.location.coordinate,
                         phoneNumber: mapItem.phoneNumber,
                         url: mapItem.url,
@@ -72,6 +80,9 @@ class HotelSearchService: ObservableObject {
             isSearching = false
 
         } catch {
+            // Cancellation means a newer search took over — don't flash its
+            // failure at the user.
+            guard !Task.isCancelled, !(error is CancellationError) else { return }
             self.error = error
             searchResults = []
             isSearching = false
@@ -110,56 +121,10 @@ struct HotelSearchResult: Identifiable {
     let mapItem: MKMapItem
     let name: String
     let address: String
+    let city: String
+    let country: String
     let coordinate: CLLocationCoordinate2D
     let phoneNumber: String?
     let url: URL?
-    let brandMatch: (portfolio: BrandPortfolio, brand: HotelBrand, confidence: Double)?
-
-    /// Whether a brand was successfully matched
-    var hasBrandMatch: Bool {
-        brandMatch != nil
-    }
-
-    /// Confidence level for UI display
-    var matchConfidence: MatchConfidence {
-        guard let confidence = brandMatch?.confidence else {
-            return .none
-        }
-
-        switch confidence {
-        case 0.9...1.0:
-            return .high
-        case 0.7..<0.9:
-            return .medium
-        case 0.5..<0.7:
-            return .low
-        default:
-            return .none
-        }
-    }
-
-    enum MatchConfidence {
-        case high      // >90% - Auto-fill with confidence
-        case medium    // 70-90% - Show suggestion
-        case low       // 50-70% - Ask user to confirm
-        case none      // <50% - No match, show as independent
-
-        var displayText: String {
-            switch self {
-            case .high: return "Confident match"
-            case .medium: return "Likely match"
-            case .low: return "Possible match"
-            case .none: return "No brand match"
-            }
-        }
-
-        var color: String {
-            switch self {
-            case .high: return "green"
-            case .medium: return "yellow"
-            case .low: return "orange"
-            case .none: return "gray"
-            }
-        }
-    }
+    let brandMatch: BrandMatch?
 }

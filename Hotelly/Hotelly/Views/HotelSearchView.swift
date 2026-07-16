@@ -8,16 +8,18 @@
 import SwiftUI
 import SwiftData
 import MapKit
+import CoreLocation
 
 /// View for searching and selecting hotels
 struct HotelSearchView: View {
     @StateObject private var searchService = HotelSearchService()
+    @Environment(\.dismiss) private var dismiss
     @State private var searchQuery = ""
     @State private var selectedResult: HotelSearchResult?
     @State private var searchTask: Task<Void, Never>?
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack(spacing: 0) {
                 // Search bar
                 searchBar
@@ -26,6 +28,8 @@ struct HotelSearchView: View {
                 if searchService.isSearching {
                     ProgressView("Searching...")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if let error = searchService.error {
+                    errorState(error)
                 } else if searchService.searchResults.isEmpty && !searchQuery.isEmpty {
                     emptyState
                 } else {
@@ -34,6 +38,13 @@ struct HotelSearchView: View {
             }
             .navigationTitle("Find Hotel")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") {
+                        dismiss()
+                    }
+                }
+            }
         }
     }
 
@@ -50,15 +61,15 @@ struct HotelSearchView: View {
                 .onChange(of: searchQuery) { _, newValue in
                     // Cancel any pending search
                     searchTask?.cancel()
-                    
+
                     // Start a new debounced search
                     searchTask = Task {
                         // Debounce: wait 0.5 seconds
                         try? await Task.sleep(nanoseconds: 500_000_000)
-                        
+
                         // Check if task was cancelled during sleep
                         guard !Task.isCancelled else { return }
-                        
+
                         await searchService.searchHotels(query: newValue)
                     }
                 }
@@ -91,7 +102,9 @@ struct HotelSearchView: View {
         }
         .listStyle(.plain)
         .sheet(item: $selectedResult) { result in
-            HotelDetailSheet(result: result)
+            // Saving should land the user back on the map, not the results
+            // list — dismissing this view tears down both sheets.
+            HotelDetailSheet(result: result, onSaved: { dismiss() })
         }
     }
 
@@ -114,6 +127,34 @@ struct HotelSearchView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()
     }
+
+    // MARK: - Error State
+
+    private func errorState(_ error: Error) -> some View {
+        VStack(spacing: 16) {
+            Image(systemName: "exclamationmark.triangle")
+                .font(.system(size: 60))
+                .foregroundColor(.secondary)
+
+            Text("Search failed")
+                .font(.headline)
+
+            Text(error.localizedDescription)
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+
+            Button("Try Again") {
+                searchTask?.cancel()
+                searchTask = Task {
+                    await searchService.searchHotels(query: searchQuery)
+                }
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding()
+    }
 }
 
 // MARK: - Search Result Row
@@ -124,10 +165,7 @@ struct HotelSearchResultRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             // Brand logo or placeholder
-            brandLogo
-                .frame(width: 50, height: 50)
-                .background(Color(.systemGray5))
-                .cornerRadius(8)
+            BrandAvatar(brand: result.brandMatch?.brand, size: 50)
 
             // Hotel info
             VStack(alignment: .leading, spacing: 4) {
@@ -161,56 +199,42 @@ struct HotelSearchResultRow: View {
         }
         .padding(.vertical, 8)
     }
-
-    private var brandLogo: some View {
-        Group {
-            if let brandMatch = result.brandMatch {
-                // TODO: Load actual logo from assets
-                // For now, show colored rectangle with brand initials
-                ZStack {
-                    brandMatch.brand.colorPalette.primaryColor()
-
-                    Text(brandInitials(brandMatch.brand.name))
-                        .font(.headline)
-                        .foregroundColor(.white)
-                }
-            } else {
-                Image(systemName: "building.2")
-                    .foregroundColor(.secondary)
-            }
-        }
-    }
-
-    private func brandInitials(_ name: String) -> String {
-        let words = name.split(separator: " ")
-        if words.count >= 2 {
-            return String(words[0].prefix(1) + words[1].prefix(1)).uppercased()
-        } else {
-            return String(name.prefix(2)).uppercased()
-        }
-    }
 }
 
 // MARK: - Hotel Detail Sheet
 
 struct HotelDetailSheet: View {
     let result: HotelSearchResult
+    /// Called after a successful save; the presenter uses it to close the
+    /// whole add flow rather than just this confirm sheet.
+    var onSaved: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
 
+    @State private var checkInDate = Calendar.current.startOfDay(for: Date())
+    @State private var checkOutDate = Calendar.current.date(
+        byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: Date()))!
+    @State private var isSaving = false
+
+    private var nights: Int {
+        let calendar = Calendar.current
+        let days = calendar.dateComponents(
+            [.day],
+            from: calendar.startOfDay(for: checkInDate),
+            to: calendar.startOfDay(for: checkOutDate)
+        ).day ?? 0
+        return max(1, days)
+    }
+
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    // Brand section
                     if let brandMatch = result.brandMatch {
                         brandSection(brandMatch)
                     }
-
-                    // Hotel details
                     detailsSection
-
-                    // Actions
+                    datesSection
                     actionButtons
                 }
                 .padding()
@@ -222,22 +246,22 @@ struct HotelDetailSheet: View {
                     Button("Cancel") {
                         dismiss()
                     }
+                    .disabled(isSaving)
                 }
             }
         }
+        // Once the save started, leaving the sheet must not race it.
+        .interactiveDismissDisabled(isSaving)
     }
 
-    private func brandSection(_ brandMatch: (portfolio: BrandPortfolio, brand: HotelBrand, confidence: Double)) -> some View {
+    private func brandSection(_ brandMatch: BrandMatch) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Brand")
                 .font(.caption)
                 .foregroundColor(.secondary)
 
             HStack {
-                // TODO: Load actual logo
-                Circle()
-                    .fill(brandMatch.brand.colorPalette.primaryColor())
-                    .frame(width: 60, height: 60)
+                BrandAvatar(brand: brandMatch.brand, size: 60)
 
                 VStack(alignment: .leading) {
                     Text(brandMatch.brand.name)
@@ -252,14 +276,6 @@ struct HotelDetailSheet: View {
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
-            }
-
-            // Confidence indicator
-            HStack {
-                Image(systemName: "checkmark.circle.fill")
-                    .foregroundColor(.green)
-                Text("Match confidence: \(Int(brandMatch.confidence * 100))%")
-                    .font(.caption)
             }
         }
         .padding()
@@ -290,22 +306,64 @@ struct HotelDetailSheet: View {
         }
     }
 
+    private var datesSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Stay Dates")
+                .font(.caption)
+                .foregroundColor(.secondary)
+
+            DatePicker("Check-in", selection: $checkInDate, displayedComponents: .date)
+            DatePicker(
+                "Check-out",
+                selection: $checkOutDate,
+                in: Calendar.current.date(byAdding: .day, value: 1, to: checkInDate)!...,
+                displayedComponents: .date
+            )
+
+            Text("\(nights) night\(nights == 1 ? "" : "s")")
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+        }
+        .padding()
+        .background(Color(.systemGray6))
+        .cornerRadius(12)
+        .onChange(of: checkInDate) { _, newValue in
+            if checkOutDate <= newValue {
+                checkOutDate = Calendar.current.date(byAdding: .day, value: 1, to: newValue)!
+            }
+        }
+    }
+
     private var actionButtons: some View {
         VStack(spacing: 12) {
             Button {
-                addHotelToLog()
-                dismiss()
+                isSaving = true
+                Task {
+                    await addHotelToLog()
+                    if let onSaved {
+                        onSaved()
+                    } else {
+                        dismiss()
+                    }
+                }
             } label: {
-                Text("Add to My Hotels")
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.accentColor)
-                    .foregroundColor(.white)
-                    .cornerRadius(10)
+                Group {
+                    if isSaving {
+                        ProgressView()
+                            .tint(.white)
+                    } else {
+                        Text("Add to My Hotels")
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(Color.accentColor)
+                .foregroundColor(.white)
+                .cornerRadius(10)
             }
+            .disabled(isSaving)
 
             Button {
-                // Open in Maps
                 result.mapItem.openInMaps()
             } label: {
                 Text("Open in Maps")
@@ -318,24 +376,60 @@ struct HotelDetailSheet: View {
         }
     }
 
-    private func addHotelToLog() {
-        // Extract city from address (typically second component)
-        let addressComponents = result.address.components(separatedBy: ", ")
-        let city = addressComponents.count >= 2 ? addressComponents[1] : addressComponents.first ?? "Unknown"
+    private func addHotelToLog() async {
+        var city = result.city
+        var country = result.country
+
+        // Fallback when MapKit didn't supply structured address parts.
+        if city.isEmpty || country.isEmpty {
+            let location = CLLocation(
+                latitude: result.coordinate.latitude,
+                longitude: result.coordinate.longitude)
+            if let placemark = await Self.reverseGeocode(location, timeout: .seconds(5)) {
+                if city.isEmpty {
+                    city = [placemark.locality, placemark.administrativeArea]
+                        .compactMap { $0 }
+                        .joined(separator: ", ")
+                }
+                if country.isEmpty {
+                    country = placemark.country ?? ""
+                }
+            }
+        }
 
         let hotelStay = HotelStay(
             name: result.name,
             address: result.address,
             city: city,
+            country: country,
             latitude: result.coordinate.latitude,
             longitude: result.coordinate.longitude,
             brandId: result.brandMatch?.brand.id,
             portfolioId: result.brandMatch?.portfolio.id,
             phoneNumber: result.phoneNumber,
-            websiteURL: result.url?.absoluteString
+            websiteURL: result.url?.absoluteString,
+            checkInDate: HotelStay.noon(of: checkInDate),
+            checkOutDate: HotelStay.noon(of: checkOutDate)
         )
 
         modelContext.insert(hotelStay)
+    }
+
+    /// Reverse geocoding can hang for tens of seconds on a bad connection;
+    /// the save must not. The stay keeps empty city/country on timeout.
+    private static func reverseGeocode(_ location: CLLocation, timeout: Duration) async -> CLPlacemark? {
+        await withTaskGroup(of: CLPlacemark?.self) { group in
+            group.addTask {
+                try? await CLGeocoder().reverseGeocodeLocation(location).first
+            }
+            group.addTask {
+                try? await Task.sleep(for: timeout)
+                return nil
+            }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            return first
+        }
     }
 }
 
