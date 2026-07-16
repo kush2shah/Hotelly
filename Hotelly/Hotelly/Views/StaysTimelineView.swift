@@ -12,13 +12,48 @@ struct StaysTimelineView: View {
     @Binding var selectedStay: HotelStay?
     @Binding var showPassport: Bool
     @Binding var showSettings: Bool
+    @Binding var sheetDetent: PresentationDetent
     @State private var showSearch = false
+
+    /// Above this content height the sheet is past the 96pt collapsed
+    /// detent and on its way to .medium.
+    private static let collapsedThreshold: CGFloat = 150
 
     private var sections: TimelineSections {
         StatsCalculator.timeline(for: stays)
     }
 
     var body: some View {
+        // The sheet lays its content out at the *current* detent height, so
+        // at the 96pt collapsed detent the centered empty state and the list
+        // would be squeezed/clipped. Below the threshold, swap in a
+        // purpose-built one-row bar instead (crossfading during the drag).
+        GeometryReader { geo in
+            let isCollapsed = geo.size.height < Self.collapsedThreshold
+
+            ZStack(alignment: .top) {
+                navigationContent
+                    .opacity(isCollapsed ? 0 : 1)
+                    .allowsHitTesting(!isCollapsed)
+
+                if isCollapsed {
+                    collapsedBar
+                }
+            }
+            .animation(.easeInOut(duration: 0.15), value: isCollapsed)
+        }
+        .sheet(isPresented: $showSearch) {
+            HotelSearchView()
+        }
+        .sheet(isPresented: $showPassport) {
+            PassportView()
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
+        }
+    }
+
+    private var navigationContent: some View {
         NavigationStack {
             Group {
                 if stays.isEmpty {
@@ -44,14 +79,96 @@ struct StaysTimelineView: View {
                 StayDetailView(stay: stay)
             }
         }
-        .sheet(isPresented: $showSearch) {
-            HotelSearchView()
+    }
+
+    // MARK: - Collapsed bar
+
+    private var collapsedBar: some View {
+        Button(action: collapsedBarAction) {
+            HStack(spacing: 12) {
+                if let next = sections.upcoming.first {
+                    BrandAvatar(
+                        brand: next.brandId.flatMap { BrandManager.shared.findBrand(byId: $0)?.brand },
+                        size: 40
+                    )
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Next stay")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                        Text(next.name)
+                            .font(.headline)
+                            .lineLimit(1)
+                    }
+                    Spacer()
+                    Text(next.checkInDate.formatted(.dateTime.month(.abbreviated).day()))
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                } else if stays.isEmpty {
+                    Image(systemName: "building.2")
+                        .font(.title3)
+                        .foregroundColor(.secondary)
+                        .frame(width: 40)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("No stays yet")
+                            .font(.headline)
+                        Text("Add your first hotel")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "plus.circle.fill")
+                        .font(.title2)
+                        .foregroundColor(.accentColor)
+                } else {
+                    Image(systemName: "bed.double.fill")
+                        .font(.title3)
+                        .foregroundColor(.secondary)
+                        .frame(width: 40)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Stays")
+                            .font(.headline)
+                        Text(summaryText)
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.up")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                }
+            }
+            .padding(.horizontal, 20)
+            // Center within the collapsed detent height; a fixed frame keeps
+            // the bar from drifting while the sheet is dragged upward.
+            .frame(height: 96)
+            .contentShape(Rectangle())
         }
-        .sheet(isPresented: $showPassport) {
-            PassportView()
+        .buttonStyle(.plain)
+        .accessibilityLabel(collapsedBarAccessibilityLabel)
+        .accessibilityHint("Expands the stays list")
+    }
+
+    private var summaryText: String {
+        let nights = stays.reduce(0) { $0 + $1.nights }
+        return "\(stays.count) stay\(stays.count == 1 ? "" : "s") · \(nights) night\(nights == 1 ? "" : "s")"
+    }
+
+    private var collapsedBarAccessibilityLabel: String {
+        if let next = sections.upcoming.first {
+            return "Next stay: \(next.name)"
         }
-        .sheet(isPresented: $showSettings) {
-            SettingsView()
+        return stays.isEmpty ? "No stays yet. Add your first hotel" : summaryText
+    }
+
+    private func collapsedBarAction() {
+        if let next = sections.upcoming.first {
+            // Selecting raises the sheet and flies the map (HomeMapView).
+            selectedStay = next
+        } else if stays.isEmpty {
+            sheetDetent = .medium
+            showSearch = true
+        } else {
+            sheetDetent = .medium
         }
     }
 

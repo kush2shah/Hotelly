@@ -9,14 +9,30 @@ struct HomeMapView: View {
     @State private var selectedStay: HotelStay?
     @State private var showPassport = false
     @State private var showSettings = false
+    /// Collapsed height of the persistent timeline sheet. The map's bottom
+    /// safe-area inset must match it so Apple's attribution/legal link stays
+    /// visible above the sheet.
+    private static let collapsedSheetHeight: CGFloat = 96
+
     @State private var cameraPosition: MapCameraPosition = .automatic
-    @State private var sheetDetent: PresentationDetent = .medium
+    @State private var sheetDetent: PresentationDetent = .height(collapsedSheetHeight)
     // Always true in practice; a real binding lets onDismiss re-present the
     // sheet if UIKit ever dismisses it (nested-sheet churn, scene changes).
     @State private var showTimeline = true
+    @Namespace private var mapScope
 
     var body: some View {
-        Map(position: $cameraPosition) {
+        // The sheet's .height detent is measured from the screen edge, but
+        // safeAreaInset stacks on top of the device's own bottom inset (home
+        // indicator) — subtract it so the attribution sits just above the
+        // sheet rather than floating ~34pt over it.
+        GeometryReader { geo in
+            mapStack(bottomInset: max(0, Self.collapsedSheetHeight - geo.safeAreaInsets.bottom))
+        }
+    }
+
+    private func mapStack(bottomInset: CGFloat) -> some View {
+        Map(position: $cameraPosition, scope: mapScope) {
             ForEach(stays) { stay in
                 Annotation(stay.name, coordinate: stay.coordinate) {
                     Button {
@@ -32,6 +48,14 @@ struct HomeMapView: View {
             }
         }
         .mapStyle(.standard(elevation: .realistic))
+        // Empty control set: the only compass is the scoped one we place
+        // ourselves below the buttons (the default one renders under them).
+        .mapControls {}
+        // The persistent sheet covers the map's bottom edge; insetting the
+        // safe area keeps Apple's attribution/legal link visible above it.
+        .safeAreaInset(edge: .bottom) {
+            Color.clear.frame(height: bottomInset)
+        }
         .overlay(alignment: .topTrailing) {
             VStack(spacing: 12) {
                 mapButton(icon: "person.text.rectangle", label: "Passport") {
@@ -40,16 +64,24 @@ struct HomeMapView: View {
                 mapButton(icon: "gearshape", label: "Settings") {
                     showSettings = true
                 }
+                // Owning compass placement (via the map scope) keeps it from
+                // appearing under these buttons at the default position.
+                MapCompass(scope: mapScope)
             }
             .padding(.trailing)
         }
+        .mapScope(mapScope)
         .sheet(isPresented: $showTimeline, onDismiss: { showTimeline = true }) {
             StaysTimelineView(
                 selectedStay: $selectedStay,
                 showPassport: $showPassport,
-                showSettings: $showSettings
+                showSettings: $showSettings,
+                sheetDetent: $sheetDetent
             )
-            .presentationDetents([.height(96), .medium, .large], selection: $sheetDetent)
+            .presentationDetents(
+                [.height(Self.collapsedSheetHeight), .medium, .large],
+                selection: $sheetDetent
+            )
             .presentationBackgroundInteraction(.enabled(upThrough: .medium))
             .interactiveDismissDisabled()
         }
@@ -57,7 +89,7 @@ struct HomeMapView: View {
             guard let stay else { return }
             // At the collapsed detent the pushed detail would be invisible;
             // raise to medium (but never pull a large sheet down).
-            if sheetDetent == .height(96) {
+            if sheetDetent == .height(Self.collapsedSheetHeight) {
                 sheetDetent = .medium
             }
             flyTo(stay.coordinate)
